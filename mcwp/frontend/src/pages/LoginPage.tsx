@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Beaker, KeyRound, Mail, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { errorDetail } from '../lib/api'
@@ -78,6 +78,7 @@ export default function LoginPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-card">
             <h2 className="text-2xl font-bold text-navy-900">Sign in</h2>
             <p className="mt-1 text-sm text-slate-600">Use a demo account to explore the first working version.</p>
+            <Link className="mt-2 inline-block text-xs font-semibold text-teal-600 hover:text-teal-500" to="/">← Back to system overview</Link>
 
             {error && <div className="mt-4"><ErrorBox message={error} /></div>}
 
