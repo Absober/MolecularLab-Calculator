@@ -1,0 +1,40 @@
+# Git / editor / OS
+.git
+.gitignore
+**/.git
+**/.gitignore
+**/.DS_Store
+**/.idea
+**/.vscode
+**/*.log
+
+# Python toolchains, caches and build outputs
+.venv/
+.tools/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/*.egg-info/
+**/build/
+**/dist/
+
+# Local databases (the app seeds a fresh one at startup)
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+
+# Node
+**/node_modules/
+**/*.tsbuildinfo
+
+# Secrets (keep examples)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local scratch / docs not needed in images
+.tmp_smoke.py
+**/README.md
+docker-compose.yml
+**/docker-compose*.yml

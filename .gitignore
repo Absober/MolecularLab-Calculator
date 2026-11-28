@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / frontend build output
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets (examples are tracked)
+.env
+.env.*
+!.env.example
+
+# Editor / OS / logs
+.idea/
+.vscode/
+**/.DS_Store
+Thumbs.db
+*.log
+
+# Local scratch files and portable toolchains
+.tmp_smoke.py
+.tools/

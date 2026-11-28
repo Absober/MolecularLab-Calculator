@@ -1,0 +1,20 @@
+.git
+.gitignore
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+# Generated from vite.config.ts by a previous local `tsc -b`; keep the image using the TS source.
+vite.config.js
+vite.config.d.ts
+.env
+.env.*
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+
+# nginx.conf is intentionally NOT ignored: the runtime stage copies it.

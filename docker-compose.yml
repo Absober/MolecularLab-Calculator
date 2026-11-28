@@ -1,0 +1,68 @@
+name: mcwp
+
+services:
+  backend:
+    build:
+      context: ./mcwp/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/data/mcwp.db}
+      SECRET_KEY: ${SECRET_KEY:-CHANGE-THIS-SECRET-IN-PRODUCTION-9f3a2c1b7e}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-720}
+      DEFAULT_EXCHANGE_RATE: ${DEFAULT_EXCHANGE_RATE:-2600.0}
+      DEFAULT_CURRENCY: ${DEFAULT_CURRENCY:-TZS}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080}
+      # Optional PostgreSQL: put this in a root .env file and run
+      #   docker compose --profile postgres up --build
+      #   DATABASE_URL=postgresql+psycopg2://mcwp:mcwp@db:5432/mcwp
+      # Or hard-code the URL here instead of the DATABASE_URL line above:
+      #   DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-mcwp}:${POSTGRES_PASSWORD:-mcwp}@db:5432/${POSTGRES_DB:-mcwp}
+    volumes:
+      - backend-data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./mcwp/frontend
+      dockerfile: Dockerfile
+      args:
+        # Empty = same-origin requests via nginx /api proxy (recommended).
+        # Do NOT use "/api": api.ts already prefixes every path with /api.
+        VITE_API_URL: ${VITE_API_URL:-}
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mcwp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mcwp}
+      POSTGRES_DB: ${POSTGRES_DB:-mcwp}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mcwp} -d ${POSTGRES_DB:-mcwp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  backend-data:
+  postgres-data:

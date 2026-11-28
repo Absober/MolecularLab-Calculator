@@ -1,0 +1,128 @@
+from typing import Any
+
+from .models import Calculation, Inventory, Price, Product, Protocol
+
+
+def product_to_dict(p: Product, detailed: bool = False) -> dict:
+    data = {
+        "id": p.id,
+        "name": p.name,
+        "catalogue_number": p.catalogue_number,
+        "manufacturer": p.manufacturer.name if p.manufacturer else None,
+        "manufacturer_id": p.manufacturer_id,
+        "category": p.category,
+        "product_type": p.product_type,
+        "pack_size_label": p.pack_size_label,
+        "pack_quantity": p.pack_quantity,
+        "pack_unit": p.pack_unit,
+        "sample_capacity": p.sample_capacity,
+        "capacity_basis": p.capacity_basis,
+        "nucleic_acid_type": p.nucleic_acid_type,
+        "sample_types": p.sample_types or [],
+        "extraction_method": p.extraction_method,
+        "downstream_compatibility": p.downstream_compatibility or [],
+        "instrument_compatibility": p.instrument_compatibility or [],
+        "storage_condition": p.storage_condition,
+        "shelf_life": p.shelf_life,
+        "datasheet_url": p.datasheet_url,
+        "protocol_url": p.protocol_url,
+        "verification_status": p.verification_status,
+        "specification_version": p.specification_version,
+        "notes": p.notes,
+        "is_active": p.is_active,
+    }
+    if detailed:
+        data["components"] = [
+            {
+                "id": c.id, "name": c.name, "component_number": c.component_number,
+                "quantity": c.quantity, "unit": c.unit, "storage_condition": c.storage_condition,
+                "notes": c.notes,
+            }
+            for c in p.components
+        ]
+        data["prices"] = [price_to_dict(pr) for pr in p.prices]
+    return data
+
+
+def price_to_dict(pr: Price) -> dict:
+    return {
+        "id": pr.id, "product_id": pr.product_id, "supplier": pr.supplier.name if pr.supplier else None,
+        "currency_code": pr.currency_code, "amount": pr.amount,
+        "price_source": pr.price_source, "quote_date": str(pr.quote_date) if pr.quote_date else None,
+        "valid_until": str(pr.valid_until) if pr.valid_until else None, "note": pr.note,
+    }
+
+
+def protocol_to_dict(pr: Protocol, detailed: bool = False) -> dict:
+    data = {
+        "id": pr.id, "product_id": pr.product_id,
+        "product_name": pr.product.name if pr.product else None,
+        "workflow_id": pr.workflow_id,
+        "workflow_code": pr.workflow.code if pr.workflow else None,
+        "name": pr.name, "version": pr.version, "source_url": pr.source_url,
+        "verification_status": pr.verification_status,
+        "reaction_volume_ul": pr.reaction_volume_ul,
+        "mastermix_concentration_x": pr.mastermix_concentration_x,
+        "notes": pr.notes,
+    }
+    if detailed:
+        data["reagents"] = [
+            {
+                "id": r.id, "name": r.name, "role": r.role,
+                "product_id": r.product_id,
+                "volume_per_reaction_ul": r.volume_per_reaction_ul,
+                "stock_concentration": r.stock_concentration,
+                "final_concentration": r.final_concentration,
+                "concentration_unit": r.concentration_unit,
+                "is_variable_volume": r.is_variable_volume,
+                "included_in_mastermix": r.included_in_mastermix,
+                "notes": r.notes,
+            }
+            for r in pr.reagents
+        ]
+        data["steps"] = [
+            {
+                "id": s.id, "step_number": s.step_number, "name": s.name,
+                "description": s.description, "temperature_c": s.temperature_c, "duration": s.duration,
+                "notes": s.notes,
+            }
+            for s in pr.steps
+        ]
+    return data
+
+
+def inventory_to_dict(i: Inventory) -> dict:
+    return {
+        "id": i.id, "product_id": i.product_id, "product_name": i.product.name if i.product else None,
+        "catalogue_number": i.product.catalogue_number if i.product else None,
+        "batch_number": i.batch_number, "quantity_on_hand": i.quantity_on_hand,
+        "unit": i.unit, "expiry_date": str(i.expiry_date) if i.expiry_date else None,
+        "location": i.location,
+        "is_expired": bool(i.expiry_date and str(i.expiry_date) < str(__import__("datetime").date.today())),
+        "supplier": i.supplier.name if i.supplier else None,
+    }
+
+
+def calculation_to_dict(c: Calculation, detailed: bool = False) -> dict:
+    data = {
+        "id": c.id, "name": c.name, "workflow_code": c.workflow_code,
+        "project_id": c.project_id, "created_at": str(c.created_at),
+        "totals_usd": c.totals_usd, "totals_tzs": c.totals_tzs,
+        "cost_per_sample_usd": c.cost_per_sample_usd, "cost_per_sample_tzs": c.cost_per_sample_tzs,
+        "exchange_rate": c.exchange_rate_value, "exchange_rate_date": str(c.exchange_rate_date) if c.exchange_rate_date else None,
+        "protocol_versions": c.protocol_versions, "price_snapshot": c.price_snapshot,
+    }
+    if detailed:
+        data["input"] = c.input_snapshot
+        data["result"] = c.result_snapshot
+        data["items"] = [
+            {
+                "name": i.name, "manufacturer": i.manufacturer, "catalogue_number": i.catalogue_number,
+                "quantity_required": i.quantity_required, "unit": i.unit,
+                "packs_required": i.packs_required, "pack_size": i.pack_size,
+                "unit_cost_usd": i.unit_cost_usd, "line_cost_usd": i.line_cost_usd,
+                "line_cost_tzs": i.line_cost_tzs, "source": i.source, "notes": i.notes,
+            }
+            for i in c.items
+        ]
+    return data
