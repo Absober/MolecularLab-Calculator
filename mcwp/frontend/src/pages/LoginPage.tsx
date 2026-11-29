@@ -79,6 +79,9 @@ export default function LoginPage() {
             <h2 className="text-2xl font-bold text-navy-900">Sign in</h2>
             <p className="mt-1 text-sm text-slate-600">Use a demo account to explore the first working version.</p>
             <Link className="mt-2 inline-block text-xs font-semibold text-teal-600 hover:text-teal-500" to="/">← Back to system overview</Link>
+            <p className="mt-2 text-sm text-slate-600">
+              New here? <Link className="font-semibold text-teal-600 hover:text-teal-500" to="/register">Register now — no approval needed</Link>
+            </p>
 
             {error && <div className="mt-4"><ErrorBox message={error} /></div>}
 

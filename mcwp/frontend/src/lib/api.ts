@@ -13,9 +13,16 @@ import type {
   WarningItem,
   Workflow,
 } from './types'
+import { clearLocalSession, currentLocalUser, loginLocal, registerLocal } from './localAuth'
 
 const TOKEN_KEY = 'mcwp_token'
 const API_BASE = import.meta.env.VITE_API_URL || ''
+
+// The GitHub Pages deployment is a static site: it cannot serve POST /api/...
+// requests. In that mode, authentication is handled in the browser and live
+// data endpoints return safe empty demo values instead of a 405 response.
+export const STATIC_MODE = typeof window !== 'undefined'
+  && (window.location.hostname.endsWith('github.io') || import.meta.env.VITE_STATIC_MODE === 'true')
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY)
@@ -40,7 +47,62 @@ export class ApiError extends Error {
   }
 }
 
+function staticGet(path: string): unknown {
+  const clean = path.split('?')[0]
+  if (clean === '/api/health') return { status: 'ok', mode: 'static' }
+  if (clean === '/api/auth/me') {
+    const user = currentLocalUser()
+    if (!user) throw new ApiError(401, 'Not signed in')
+    return user
+  }
+  if (clean === '/api/currency/rates/current') {
+    return {
+      id: 1, from_code: 'USD', to_code: 'TZS', rate: 2600,
+      effective_date: '2026-11-28', source: 'manually_entered', verified: false,
+      note: 'Illustrative static-demo rate. Verify before official budgets.',
+      created_at: '2026-11-28T00:00:00',
+    }
+  }
+  if (clean === '/api/inventory/alerts') {
+    return { expired: [], expiring_within_90_days: [], low_stock: [] }
+  }
+  if (clean === '/api/products' || clean === '/api/protocols' || clean === '/api/workflows'
+    || clean === '/api/manufacturers' || clean === '/api/suppliers'
+    || clean === '/api/calculations' || clean === '/api/experiments'
+    || clean === '/api/inventory' || clean === '/api/reports' || clean === '/api/users') {
+    return []
+  }
+  return []
+}
+
+async function staticRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const method = options.method || 'GET'
+  const body = typeof options.body === 'string'
+    ? JSON.parse(options.body) as Record<string, string>
+    : {}
+
+  if (path === '/api/auth/login' && method === 'POST') {
+    try {
+      const user = await loginLocal(body.email || '', body.password || '')
+      return { access_token: `static.${user.id}`, token_type: 'bearer', role: user.role, full_name: user.full_name } as T
+    } catch (error) {
+      throw new ApiError(401, error instanceof Error ? error.message : 'Sign in failed')
+    }
+  }
+  if (path === '/api/auth/register' && method === 'POST') {
+    try {
+      const user = await registerLocal(body.full_name || '', body.email || '', body.password || '')
+      return { access_token: `static.${user.id}`, token_type: 'bearer', role: user.role, full_name: user.full_name } as T
+    } catch (error) {
+      throw new ApiError(400, error instanceof Error ? error.message : 'Registration failed')
+    }
+  }
+  if (method === 'GET') return staticGet(path) as T
+  throw new ApiError(501, 'This action needs the live backend. Run the full app locally or host the API to use calculations, inventory and reports.')
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (STATIC_MODE) return staticRequest<T>(path, options)
   // Retry once if the token changed while a request was in flight. This avoids
   // stale unauthenticated requests winning a race with login/session refresh.
   for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -75,8 +137,19 @@ export const api = {
     setToken(result.access_token)
     return result
   },
+  register: async (fullName: string, email: string, password: string): Promise<TokenResponse> => {
+    const result = await request<TokenResponse>('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ full_name: fullName, email, password, role: 'researcher' }),
+    })
+    setToken(result.access_token)
+    return result
+  },
   me: () => request<User>('/api/auth/me'),
-  logout: () => clearToken(),
+  logout: () => {
+    clearToken()
+    if (STATIC_MODE) clearLocalSession()
+  },
 
   health: () => request<Record<string, string>>('/api/health'),
   products: (params: Record<string, string | number | undefined> = {}) => {

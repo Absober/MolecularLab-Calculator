@@ -30,6 +30,29 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
     return _authenticate(db, payload.email, payload.password)
 
 
+@router.post("/auth/register", response_model=TokenResponse)
+def register(payload: UserCreate, db: Session = Depends(get_db)):
+    """Public self-registration: new accounts are researcher role and active immediately."""
+    email = payload.email.strip().lower()
+    full_name = payload.full_name.strip()
+    if not email or not full_name:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Full name and email are required")
+    if db.query(User).filter(User.email == email).first():
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Email already registered")
+    user = User(
+        email=email, full_name=full_name,
+        hashed_password=hash_password(payload.password),
+        role="researcher", is_active=True,
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return TokenResponse(
+        access_token=create_access_token(user.email, user.role),
+        role=user.role, full_name=user.full_name,
+    )
+
+
 @router.post("/auth/token", response_model=TokenResponse, include_in_schema=False)
 def oauth2_token(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     """OAuth2-compatible token endpoint for Swagger UI and tooling."""

@@ -8,7 +8,9 @@ The landing page and frontend shell are published with GitHub Pages at:
 
 **https://absober.github.io/MolecularLab-Calculator/**
 
-This is a **frontend-only** deployment. The landing page, overview, usage guide and registration/support contact details work from any browser. Live login, calculations, database and reports require the FastAPI backend to be running locally (or hosted separately); the Pages deployment does not include a backend API.
+This is a **frontend-only** deployment. The landing page, overview, usage guide and support contacts work from any browser. Registration and sign-in also work immediately: accounts are created and authenticated locally in the browser (salted SHA-256 via Web Crypto, stored in `localStorage`), so no administrator approval and no backend API are needed. New users get the `researcher` role.
+
+Live calculations, the shared kit database, inventory, saved budgets and PDF/Excel reports require the FastAPI backend to be running locally (or hosted separately). Those actions show a clear “needs the live backend” message on GitHub Pages instead of a `405 Not Allowed` HTML error. Static-mode accounts are browser-local; use the locally hosted app for accounts shared across a laboratory.
 
 The deployment is automatic: pushes to `main` run `.github/workflows/deploy-pages.yml`.
 

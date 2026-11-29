@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
 import LandingPage from './pages/LandingPage'
 import DashboardPage from './pages/DashboardPage'
 import WizardPage from './pages/WizardPage'
@@ -18,13 +19,20 @@ function Protected({ children }: { children: ReactNode }) {
   return <ProtectedRoute><Layout>{children}</Layout></ProtectedRoute>
 }
 
+// GitHub Pages serves this app from /MolecularLab-Calculator/. The 404.html
+// fallback returns index.html for direct links such as /register, so the
+// router must strip that prefix before matching routes.
+const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')
+const routerBasename = isGitHubPages ? '/MolecularLab-Calculator' : undefined
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <AuthProvider>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
           <Route path="/dashboard" element={<Protected><DashboardPage /></Protected>} />
           <Route path="/wizard" element={<Protected><WizardPage /></Protected>} />
           <Route path="/calculators" element={<Protected><CalculatorsPage /></Protected>} />

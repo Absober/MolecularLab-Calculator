@@ -6,6 +6,7 @@ interface AuthContextValue {
   user: User | null
   loading: boolean
   login: (email: string, password: string) => Promise<void>
+  register: (fullName: string, email: string, password: string) => Promise<void>
   logout: () => void
 }
 
@@ -34,6 +35,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     login: async (email, password) => {
       await api.login(email, password)
+      setUser(await api.me())
+    },
+    register: async (fullName, email, password) => {
+      await api.register(fullName, email, password)
       setUser(await api.me())
     },
     logout: () => {

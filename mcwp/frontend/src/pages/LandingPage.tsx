@@ -97,9 +97,10 @@ export default function LandingPage() {
             <a className="hover:text-teal-600" href="#modules">Modules</a>
             <a className="hover:text-teal-600" href="#support">Support</a>
           </nav>
-          <Link to="/login">
-            <Button variant="secondary">Sign in</Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link to="/login"><Button variant="secondary">Sign in</Button></Link>
+            <Link to="/register"><Button className="gap-2">Register now <ArrowRight size={16} /></Button></Link>
+          </div>
         </div>
       </header>
 
@@ -122,8 +123,9 @@ export default function LandingPage() {
                 and clearly flags anything that still needs verification.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/login"><Button className="gap-2">Open the system <ArrowRight size={16} /></Button></Link>
-                <a href="#request-access"><Button variant="ghost" className="border-white/20 bg-white/5 text-white hover:bg-white/10">Request access</Button></a>
+                <Link to="/register"><Button className="gap-2">Register now <ArrowRight size={16} /></Button></Link>
+                <Link to="/login"><Button variant="ghost" className="border-white/20 bg-white/5 text-white hover:bg-white/10">Sign in / open system</Button></Link>
+                <a href="#support"><Button variant="ghost" className="border-white/20 bg-white/5 text-white hover:bg-white/10">Get support</Button></a>
               </div>
               <div className="mt-10 grid max-w-2xl grid-cols-2 gap-4 border-t border-white/10 pt-6 text-sm text-slate-300 sm:grid-cols-4">
                 <div><p className="text-xl font-bold text-teal-300">USD + TZS</p><p>Dual costing</p></div>
@@ -219,8 +221,9 @@ export default function LandingPage() {
               <p className="text-xs font-semibold uppercase tracking-wide text-teal-300">Support & registration</p>
               <h2 className="mt-2 text-3xl font-bold">Need access or more details?</h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                Registration is handled by the system administrator. Send the request below or contact us directly
-                for onboarding, training, datasheet verification, supplier quotations or help with a budget.
+                You can register instantly — no administrator approval is required. Use the “Register now” button
+                above to create your account, or contact us directly for onboarding, training, datasheet
+                verification, supplier quotations or help with a budget.
               </p>
               <div className="mt-8 space-y-3">
                 <a href={`tel:${supportPhoneDial}`} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 transition hover:border-teal-300/40 hover:bg-white/10">
@@ -240,8 +243,12 @@ export default function LandingPage() {
 
             <div id="request-access" className="scroll-mt-6">
             <Card className="border-white/10 bg-white p-6 text-navy-900">
-              <h3 className="text-xl font-bold">Request access / register</h3>
-              <p className="mt-1 text-sm text-slate-600">This opens your email app with the request ready to send.</p>
+              <h3 className="text-xl font-bold">Need more details or support?</h3>
+              <p className="mt-1 text-sm text-slate-600">
+                Accounts are created instantly through the{' '}
+                <Link className="font-semibold text-teal-600" to="/register">Register now</Link> page. Use this
+                form to ask a question or request onboarding — it opens your email app with the message ready to send.
+              </p>
               <form className="mt-6 grid gap-4 sm:grid-cols-2" onSubmit={handleRequest}>
                 <Field label="Full name"><Input value={form.name} onChange={(e) => update('name', e.target.value)} required /></Field>
                 <Field label="Email"><Input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} required /></Field>
@@ -251,10 +258,10 @@ export default function LandingPage() {
                   <Textarea rows={4} value={form.message} onChange={(e) => update('message', e.target.value)} placeholder="Tell us what you plan to use MCWP for." />
                 </Field>
                 <div className="sm:col-span-2">
-                  <Button className="w-full gap-2" type="submit">Send access request <ArrowRight size={16} /></Button>
+                  <Button className="w-full gap-2" type="submit">Send support request <ArrowRight size={16} /></Button>
                   {requested && (
                     <p className="mt-3 flex items-center gap-2 text-sm text-emerald-700">
-                      <CheckCircle2 size={16} /> Your email app should open with the request ready to send.
+                      <CheckCircle2 size={16} /> Your email app should open with the message ready to send.
                     </p>
                   )}
                 </div>
@@ -271,6 +278,7 @@ export default function LandingPage() {
           <p className="flex flex-wrap items-center gap-4">
             <a className="hover:text-teal-600" href={`tel:${supportPhoneDial}`}>{supportPhoneDisplay}</a>
             <a className="hover:text-teal-600" href={`mailto:${supportEmail}`}>{supportEmail}</a>
+            <Link className="hover:text-teal-600" to="/register">Register now</Link>
             <Link className="hover:text-teal-600" to="/login">Sign in</Link>
           </p>
         </div>

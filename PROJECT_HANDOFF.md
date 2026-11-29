@@ -6,7 +6,7 @@
 - Opened in VS Code as **Default Project**.
 - GitHub: https://github.com/Absober/MolecularLab-Calculator
 - Permanent frontend link: https://absober.github.io/MolecularLab-Calculator/
-  - This is frontend-only: the landing page, guide and support contacts work anywhere; live calculations/reports need the backend running locally or hosted separately.
+  - This is frontend-only: the landing page, guide and support contacts work anywhere. Registration and sign-in are browser-local (no admin approval, no API calls); live calculations/reports need the backend running locally or hosted separately and show a friendly message on Pages instead of HTTP 405.
 - Branch: `main`, tracking `origin/main`
 - Initial commit: `41474488b8ed682c022d31440df1d5fec085cba5` — `Initial MCWP implementation`
 

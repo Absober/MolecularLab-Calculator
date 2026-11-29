@@ -19,6 +19,33 @@ def auth_headers(client):
     return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
 
+def test_public_registration_is_immediate(client):
+    email = f"newuser-{uuid.uuid4().hex[:10]}@example.com"
+    password = "Researcher123!"
+    response = client.post("/api/auth/register", json={
+        "full_name": "New Researcher", "email": email, "password": password,
+        "role": "admin",  # must be ignored: public signup is always researcher
+        "org_id": 999,    # must be ignored as well
+    })
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert data["role"] == "researcher"
+
+    headers = {"Authorization": f"Bearer {data['access_token']}"}
+    me = client.get("/api/auth/me", headers=headers)
+    assert me.status_code == 200, me.text
+    assert me.json()["email"] == email
+    assert me.json()["role"] == "researcher"
+
+    login = client.post("/api/auth/login", json={"email": email, "password": password})
+    assert login.status_code == 200, login.text
+
+    duplicate = client.post("/api/auth/register", json={
+        "full_name": "Duplicate", "email": email, "password": password,
+    })
+    assert duplicate.status_code == 400
+
+
 def test_health(client):
     response = client.get("/api/health")
     assert response.status_code == 200
