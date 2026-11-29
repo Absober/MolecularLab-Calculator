@@ -2,6 +2,16 @@
 
 React + TypeScript + Vite frontend and Python FastAPI/SQLAlchemy backend for planning molecular-biology experiments and costs in USD and TZS. The app is driven by recorded manufacturer specifications and explicitly flags missing or unverified data.
 
+## Permanent frontend link
+
+The landing page and frontend shell are published with GitHub Pages at:
+
+**https://absober.github.io/MolecularLab-Calculator/**
+
+This is a **frontend-only** deployment. The landing page, overview, usage guide and registration/support contact details work from any browser. Live login, calculations, database and reports require the FastAPI backend to be running locally (or hosted separately); the Pages deployment does not include a backend API.
+
+The deployment is automatic: pushes to `main` run `.github/workflows/deploy-pages.yml`.
+
 ## Read this first: data provenance
 
 This is a planning aid, **not** a source of verified procurement or protocol data.
