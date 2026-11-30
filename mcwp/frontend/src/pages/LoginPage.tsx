@@ -4,6 +4,7 @@ import { Beaker, KeyRound, Mail, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { errorDetail } from '../lib/api'
 import { Button, ErrorBox, Field, Input } from '../components/ui'
+import labHero from '../assets/lab-hero.jpg'
 
 const demoAccounts = [
   { role: 'Administrator', email: 'admin@mcwp.local', password: 'Admin123!' },
@@ -42,6 +43,12 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.1fr_0.9fr]">
       <div className="relative hidden flex-col justify-between overflow-hidden bg-navy-950 p-12 text-white lg:flex">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${labHero})` }}
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-950/95 to-navy-950/80" />
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-teal-500/20 blur-3xl" />
         <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
         <div className="relative">
@@ -60,10 +67,19 @@ export default function LoginPage() {
             flagged — never silently replaced with generic assumptions.
           </p>
         </div>
-        <div className="relative grid grid-cols-3 gap-4 border-t border-white/10 pt-8 text-sm text-slate-300">
-          <div><p className="text-2xl font-bold text-teal-300">15</p><p>Workflow stages</p></div>
-          <div><p className="text-2xl font-bold text-teal-300">USD + TZS</p><p>Dual costing</p></div>
-          <div><p className="text-2xl font-bold text-teal-300">PDF + Excel</p><p>Exportable reports</p></div>
+        <div className="relative border-t border-white/10 pt-8 text-sm text-slate-300">
+          <div className="grid grid-cols-3 gap-4">
+            <div><p className="text-2xl font-bold text-teal-300">15</p><p>Workflow stages</p></div>
+            <div><p className="text-2xl font-bold text-teal-300">USD + TZS</p><p>Dual costing</p></div>
+            <div><p className="text-2xl font-bold text-teal-300">PDF + Excel</p><p>Exportable reports</p></div>
+          </div>
+          <p className="mt-4 text-[10px] leading-relaxed text-slate-500">
+            Background:{' '}
+            <a className="underline decoration-slate-600 underline-offset-2 hover:text-slate-300" href="https://commons.wikimedia.org/wiki/File:Researcher_looks_through_microscope_(1).jpg" target="_blank" rel="noreferrer">
+              NCI/NIH laboratory photo
+            </a>
+            {' '}via Wikimedia Commons (public domain).
+          </p>
         </div>
       </div>
 

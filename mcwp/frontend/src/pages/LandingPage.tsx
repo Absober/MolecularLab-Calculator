@@ -14,6 +14,9 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { Button, Card, Field, Input, Textarea } from '../components/ui'
+import labAfrica from '../assets/lab-africa.jpg'
+import labHero from '../assets/lab-hero.jpg'
+import labUsa from '../assets/lab-usa.jpg'
 
 const supportEmail = 'njowoka.augustino@gmail.com'
 const supportPhoneDisplay = '+255 657 858 676'
@@ -54,6 +57,32 @@ const modules = [
   { title: 'Reports', text: 'Reproducible PDF and Excel budgets for review, procurement and record keeping.', icon: FileBarChart },
 ]
 
+const labHighlights = [
+  {
+    image: labAfrica,
+    region: 'Africa',
+    title: 'Teaching and diagnostic labs',
+    text: 'A view of laboratory work in Nigeria, reflecting the teaching, diagnostic and research settings MCWP is designed to support.',
+    alt: 'A group of African students working together in a laboratory',
+    creditLabel: 'A group of African students working in the lab · Excelz · CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:A_group_of_African_students_working_in_the_lab.jpg',
+  },
+  {
+    image: labUsa,
+    region: 'United States',
+    title: 'Molecular research labs',
+    text: 'A US National Cancer Institute researcher setting up genetic samples — the kind of molecular workflow MCWP helps cost and plan.',
+    alt: 'A researcher using pipettes in a United States laboratory',
+    creditLabel: 'Researcher uses pipettes · Rhoda Baer / National Cancer Institute · public domain',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Researcher_uses_pipettes.jpg',
+  },
+]
+
+const heroPhotoCredit = {
+  label: 'Researcher looks through microscope (1) · Rhoda Baer / National Cancer Institute · public domain',
+  url: 'https://commons.wikimedia.org/wiki/File:Researcher_looks_through_microscope_(1).jpg',
+}
+
 export default function LandingPage() {
   const [form, setForm] = useState({ name: '', email: '', institution: '', role: '', message: '' })
   const [requested, setRequested] = useState(false)
@@ -93,6 +122,7 @@ export default function LandingPage() {
           </Link>
           <nav className="hidden items-center gap-6 text-sm text-slate-600 md:flex">
             <a className="hover:text-teal-600" href="#about">About</a>
+            <a className="hover:text-teal-600" href="#labs">Labs</a>
             <a className="hover:text-teal-600" href="#how-it-works">How it works</a>
             <a className="hover:text-teal-600" href="#modules">Modules</a>
             <a className="hover:text-teal-600" href="#support">Support</a>
@@ -106,6 +136,12 @@ export default function LandingPage() {
 
       <main>
         <section className="relative overflow-hidden bg-navy-950 text-white">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${labHero})` }}
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/95 to-navy-950/70" />
           <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full bg-teal-500/20 blur-3xl" />
           <div className="absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.15fr_0.85fr]">
@@ -172,6 +208,50 @@ export default function LandingPage() {
             <Card><p className="font-semibold">Specification-led</p><p className="mt-2 text-sm text-slate-600">Calculations use recorded pack capacities, reaction volumes, sample numbers and compatibility data.</p></Card>
             <Card><p className="font-semibold">Transparent costs</p><p className="mt-2 text-sm text-slate-600">Every budget keeps the source, currency and exchange rate used when it was saved.</p></Card>
             <Card><p className="font-semibold">Reproducible reports</p><p className="mt-2 text-sm text-slate-600">PDF and Excel outputs include warnings and provenance so another person can review the plan.</p></Card>
+          </div>
+        </section>
+
+        <section id="labs" className="border-y border-slate-200 bg-slate-100 py-16">
+          <div className="mx-auto max-w-7xl px-5">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-wide text-teal-600">Laboratories in Africa and the USA</p>
+              <h2 className="mt-2 text-3xl font-bold">Made for real laboratory settings on both sides of the Atlantic</h2>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                MCWP supports teams planning work in African teaching, diagnostic and research laboratories and in
+                US molecular research facilities. These images show the kinds of bench work the planner is built for —
+                from sample preparation and pipetting to microscopy and PCR.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {labHighlights.map((lab) => (
+                <Card key={lab.region} className="overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-navy-950">
+                    <img src={lab.image} alt={lab.alt} className="h-full w-full object-cover" loading="lazy" />
+                    <span className="absolute left-4 top-4 rounded-full bg-navy-950/80 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal-300 backdrop-blur">
+                      {lab.region}
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-lg font-bold">{lab.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{lab.text}</p>
+                    <p className="mt-4 text-xs leading-relaxed text-slate-500">
+                      Photo credit:{' '}
+                      <a className="text-teal-700 underline decoration-teal-300 underline-offset-2 hover:text-teal-600" href={lab.creditUrl} target="_blank" rel="noreferrer">
+                        {lab.creditLabel}
+                      </a>
+                      {' '}via Wikimedia Commons.
+                    </p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+            <p className="mt-6 text-xs leading-relaxed text-slate-500">
+              Hero background:{' '}
+              <a className="text-teal-700 underline decoration-teal-300 underline-offset-2 hover:text-teal-600" href={heroPhotoCredit.url} target="_blank" rel="noreferrer">
+                {heroPhotoCredit.label}
+              </a>
+              {' '}via Wikimedia Commons. Images are illustrative and do not imply endorsement of MCWP.
+            </p>
           </div>
         </section>
 
