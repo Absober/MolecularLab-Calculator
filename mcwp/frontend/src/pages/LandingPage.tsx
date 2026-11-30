@@ -64,8 +64,8 @@ const labHighlights = [
     title: 'Teaching and diagnostic labs',
     text: 'A view of laboratory work in Nigeria, reflecting the teaching, diagnostic and research settings MCWP is designed to support.',
     alt: 'A group of African students working together in a laboratory',
-    creditLabel: 'A group of African students working in the lab · Excelz · CC BY-SA 4.0',
-    creditUrl: 'https://commons.wikimedia.org/wiki/File:A_group_of_African_students_working_in_the_lab.jpg',
+    creditLabel: null,
+    creditUrl: null,
   },
   {
     image: labUsa,
@@ -234,13 +234,15 @@ export default function LandingPage() {
                   <div className="p-6">
                     <h3 className="text-lg font-bold">{lab.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{lab.text}</p>
-                    <p className="mt-4 text-xs leading-relaxed text-slate-500">
-                      Photo credit:{' '}
-                      <a className="text-teal-700 underline decoration-teal-300 underline-offset-2 hover:text-teal-600" href={lab.creditUrl} target="_blank" rel="noreferrer">
-                        {lab.creditLabel}
-                      </a>
-                      {' '}via Wikimedia Commons.
-                    </p>
+                    {lab.creditLabel && lab.creditUrl && (
+                      <p className="mt-4 text-xs leading-relaxed text-slate-500">
+                        Photo credit:{' '}
+                        <a className="text-teal-700 underline decoration-teal-300 underline-offset-2 hover:text-teal-600" href={lab.creditUrl} target="_blank" rel="noreferrer">
+                          {lab.creditLabel}
+                        </a>
+                        {' '}via Wikimedia Commons.
+                      </p>
+                    )}
                   </div>
                 </Card>
               ))}
