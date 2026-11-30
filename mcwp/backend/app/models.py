@@ -82,6 +82,17 @@ class ExchangeRate(Base, TimestampMixin):
     created_by = Column(Integer, ForeignKey("users.id"), nullable=True)
 
 
+class Category(Base):
+    """Workflow hierarchy for the proposed master catalogue."""
+    __tablename__ = "categories"
+    id = Column(Integer, primary_key=True, index=True)
+    code = Column(String(60), unique=True, nullable=False, index=True)
+    name = Column(String(200), nullable=False)
+    parent_code = Column(String(60), nullable=True)
+    sort_order = Column(Integer, default=0)
+    description = Column(Text, nullable=True)
+
+
 class Product(Base, TimestampMixin):
     __tablename__ = "products"
     id = Column(Integer, primary_key=True, index=True)
@@ -110,8 +121,23 @@ class Product(Base, TimestampMixin):
     is_active = Column(Boolean, default=True)
     manufacturer = relationship("Manufacturer")
     components = relationship("ProductComponent", back_populates="product", cascade="all, delete-orphan")
+    specifications = relationship("ProductSpecification", back_populates="product", cascade="all, delete-orphan")
     prices = relationship("Price", back_populates="product", cascade="all, delete-orphan")
     protocols = relationship("Protocol", back_populates="product", cascade="all, delete-orphan")
+
+
+class ProductSpecification(Base):
+    """Manufacturer/product/specification level of the master catalogue."""
+    __tablename__ = "product_specifications"
+    id = Column(Integer, primary_key=True, index=True)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False, index=True)
+    key = Column(String(80), nullable=False)
+    value = Column(Text, nullable=True)
+    source_url = Column(String(500), nullable=True)
+    verification_status = Column(String(30), default="needs_verification")
+    last_verified = Column(Date, nullable=True)
+    supplier = Column(String(200), nullable=True)
+    product = relationship("Product", back_populates="specifications")
 
 
 class ProductComponent(Base):

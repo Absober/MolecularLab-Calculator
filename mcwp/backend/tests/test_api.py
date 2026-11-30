@@ -3,7 +3,11 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
+from app.catalogue_seed import seed_extended_catalogue
+from app.database import SessionLocal
 from app.main import app
+from app.master_catalogue import build_static_catalogue
+from app.models import Product
 
 
 @pytest.fixture(scope="module")
@@ -237,3 +241,55 @@ def test_add_exchange_rate_accepts_iso_effective_date(client, auth_headers):
     })
     assert response.status_code == 201, response.text
     assert response.json()["effective_date"] == "2020-01-01"
+
+
+def test_master_catalogue_data_has_no_invented_specifications():
+    snapshot = build_static_catalogue()
+    assert snapshot["warning"]
+    assert len(snapshot["products"]) > 100
+    for product in snapshot["products"]:
+        assert product["verification_status"] == "needs_verification"
+        assert product["catalogue_number"] is None
+        assert product["sample_capacity"] is None
+        assert product["datasheet_url"] is None
+        assert product["protocol_url"] is None
+        assert product["prices"] == []
+        assert len(product["specifications"]) >= 15
+
+
+def test_categories_endpoint_and_hierarchy_filter(client, auth_headers):
+    categories = client.get("/api/categories", headers=auth_headers).json()
+    assert {"id", "code", "name", "parent_code", "sort_order"} <= set(categories[0])
+    assert any(c["code"] == "qpcr" and c["parent_code"] is None for c in categories)
+    assert any(c["code"] == "sybr_qpcr" and c["parent_code"] == "qpcr" for c in categories)
+
+    parent = next(c for c in categories if c["code"] == "qpcr")
+    expected = {parent["name"]}
+    expected.update(c["name"] for c in categories if c["parent_code"] == "qpcr")
+    products = client.get("/api/products?category_code=qpcr", headers=auth_headers).json()
+    assert products
+    assert all(p["category"] in expected for p in products)
+
+
+def test_extended_catalogue_is_flagged_and_browse_only(client, auth_headers):
+    products = client.get("/api/products?verification_status=needs_verification", headers=auth_headers).json()
+    assert all(p["verification_status"] == "needs_verification" for p in products)
+    extended = [p for p in products if p["category_code"]]
+    assert extended
+
+    detail = client.get(f"/api/products/{extended[0]['id']}", headers=auth_headers).json()
+    assert detail["catalogue_number"] is None
+    assert detail["prices"] == []
+    assert detail["datasheet_url"] is None
+    assert detail["protocol_url"] is None
+    assert any(
+        spec["key"] == "Availability" and "Unverified" in spec["value"]
+        for spec in detail["specifications"]
+    )
+
+
+def test_extended_catalogue_seeder_is_idempotent(client, auth_headers):
+    with SessionLocal() as db:
+        before = db.query(Product).count()
+        assert seed_extended_catalogue(db) == 0
+        assert db.query(Product).count() == before

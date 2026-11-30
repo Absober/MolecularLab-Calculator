@@ -1,8 +1,11 @@
+import masterCatalogue from '../data/masterCatalogue.json'
 import type {
+  Category,
   CostResult,
   ExperimentProject,
   ExchangeRate,
   InventoryItem,
+  Manufacturer,
   Product,
   ProductRecommendation,
   Protocol,
@@ -23,6 +26,54 @@ const API_BASE = import.meta.env.VITE_API_URL || ''
 // data endpoints return safe empty demo values instead of a 405 response.
 export const STATIC_MODE = typeof window !== 'undefined'
   && (window.location.hostname.endsWith('github.io') || import.meta.env.VITE_STATIC_MODE === 'true')
+
+type StaticCatalogue = {
+  manufacturers: Manufacturer[]
+  categories: Category[]
+  products: Product[]
+  warning: string
+}
+
+const catalogue = masterCatalogue as unknown as StaticCatalogue
+
+function staticCategoryNames(params: URLSearchParams): string[] | null {
+  const wantedId = params.get('category_id')
+  const wantedCode = params.get('category_code')
+  if (!wantedId && !wantedCode) return null
+  const category = catalogue.categories.find((c) =>
+    (wantedId && String(c.id) === wantedId) || (wantedCode && c.code === wantedCode))
+  if (!category) return []
+  const names = [category.name]
+  names.push(...catalogue.categories.filter((c) => c.parent_code === category.code).map((c) => c.name))
+  return names
+}
+
+function filterStaticProducts(params: URLSearchParams): Product[] {
+  const categoryNames = staticCategoryNames(params)
+  const q = params.get('q')?.toLowerCase() || ''
+  const category = params.get('category')?.toLowerCase() || ''
+  const manufacturerId = params.get('manufacturer_id') || ''
+  const nucleicAcid = params.get('nucleic_acid_type')?.toUpperCase() || ''
+  const sampleType = params.get('sample_type')?.toLowerCase() || ''
+  const extractionMethod = params.get('extraction_method')?.toLowerCase() || ''
+  const verification = params.get('verification_status')?.toLowerCase() || ''
+  const productType = params.get('product_type')?.toLowerCase() || ''
+  const workflowCode = params.get('workflow_code')?.toLowerCase() || ''
+
+  return catalogue.products.filter((product) => {
+    if (categoryNames && !categoryNames.some((name) => name.toLowerCase() === product.category.toLowerCase())) return false
+    if (category && product.category.toLowerCase() !== category) return false
+    if (manufacturerId && String(product.manufacturer_id) !== manufacturerId) return false
+    if (q && !product.name.toLowerCase().includes(q) && !(product.catalogue_number || '').toLowerCase().includes(q)) return false
+    if (nucleicAcid && product.nucleic_acid_type?.toUpperCase() !== nucleicAcid && product.nucleic_acid_type?.toUpperCase() !== 'BOTH') return false
+    if (sampleType && product.sample_types.length > 0 && !product.sample_types.some((s) => s.toLowerCase() === sampleType)) return false
+    if (extractionMethod && (product.extraction_method || '').toLowerCase() !== extractionMethod) return false
+    if (verification && product.verification_status.toLowerCase() !== verification) return false
+    if (productType && product.product_type.toLowerCase() !== productType) return false
+    if (workflowCode && ![...product.downstream_compatibility, ...product.instrument_compatibility].some((item) => item.toLowerCase().includes(workflowCode))) return false
+    return true
+  })
+}
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY)
@@ -48,7 +99,8 @@ export class ApiError extends Error {
 }
 
 function staticGet(path: string): unknown {
-  const clean = path.split('?')[0]
+  const [clean, search = ''] = path.split('?')
+  const params = new URLSearchParams(search)
   if (clean === '/api/health') return { status: 'ok', mode: 'static' }
   if (clean === '/api/auth/me') {
     const user = currentLocalUser()
@@ -66,10 +118,19 @@ function staticGet(path: string): unknown {
   if (clean === '/api/inventory/alerts') {
     return { expired: [], expiring_within_90_days: [], low_stock: [] }
   }
-  if (clean === '/api/products' || clean === '/api/protocols' || clean === '/api/workflows'
-    || clean === '/api/manufacturers' || clean === '/api/suppliers'
-    || clean === '/api/calculations' || clean === '/api/experiments'
-    || clean === '/api/inventory' || clean === '/api/reports' || clean === '/api/users') {
+  if (clean === '/api/categories') return catalogue.categories
+  if (clean === '/api/manufacturers') return catalogue.manufacturers
+  if (clean === '/api/products') return filterStaticProducts(params)
+  const productMatch = clean.match(/^\/api\/products\/(\d+)$/)
+  if (productMatch) {
+    const product = catalogue.products.find((item) => item.id === Number(productMatch[1]))
+    if (!product) throw new ApiError(404, 'Product not found')
+    return product
+  }
+  if (clean === '/api/protocols' || clean === '/api/workflows'
+    || clean === '/api/suppliers' || clean === '/api/calculations'
+    || clean === '/api/experiments' || clean === '/api/inventory'
+    || clean === '/api/reports' || clean === '/api/users') {
     return []
   }
   return []
@@ -168,7 +229,8 @@ export const api = {
     return request<Protocol[]>(`/api/protocols?${query.toString()}`)
   },
   workflows: () => request<Workflow[]>('/api/workflows'),
-  manufacturers: () => request<Array<{ id: number; name: string; website?: string; country?: string }>>('/api/manufacturers'),
+  categories: () => request<Category[]>('/api/categories'),
+  manufacturers: () => request<Manufacturer[]>('/api/manufacturers'),
   suppliers: () => request<Array<Record<string, unknown>>>('/api/suppliers'),
   recommend: (payload: Record<string, unknown>) =>
     request<{ criteria: Record<string, unknown>; recommendations: ProductRecommendation[]; warning: string }>(

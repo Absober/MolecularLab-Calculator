@@ -81,7 +81,7 @@ export default function WizardPage() {
   const [savedCalculationId, setSavedCalculationId] = useState<number | null>(null)
 
   useEffect(() => {
-    Promise.all([api.products(), api.protocols(), api.workflows(), api.currentRate()])
+    Promise.all([api.products({ verification_status: 'verified' }), api.protocols(), api.workflows(), api.currentRate()])
       .then(([productData, protocolData, workflowData, rateData]) => {
         setProducts(productData)
         setProtocols(protocolData)

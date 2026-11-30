@@ -105,7 +105,7 @@ export default function CalculatorsPage() {
   const [costRows, setCostRows] = useState<CostRow[]>([{ ...emptyCostRow }])
 
   useEffect(() => {
-    Promise.all([api.products(), api.protocols(), api.currentRate()])
+    Promise.all([api.products({ verification_status: 'verified' }), api.protocols(), api.currentRate()])
       .then(([productData, protocolData, rateData]) => {
         setProducts(productData)
         setProtocols(protocolData)
@@ -113,7 +113,8 @@ export default function CalculatorsPage() {
         setRateValue(String(rateData.rate))
         const firstPcr = protocolData.find((p) => p.workflow_code?.includes('pcr'))
         if (firstPcr) setProtocolId(String(firstPcr.id))
-        const firstExtraction = productData.find((p) => p.category.toLowerCase().includes('extraction'))
+        const firstExtraction = productData.find((p) => p.catalogue_number === '69504')
+          || productData.find((p) => p.category.toLowerCase().includes('extraction'))
         if (firstExtraction) setProductId(String(firstExtraction.id))
       })
       .catch((err) => setError(errorDetail(err)))

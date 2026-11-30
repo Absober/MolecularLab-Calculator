@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from .catalogue_seed import seed_extended_catalogue
 from .config import settings
 from .database import init_db, SessionLocal
 from .seed import seed_database
@@ -16,6 +17,7 @@ async def lifespan(app: FastAPI):
     db = SessionLocal()
     try:
         seed_database(db)
+        seed_extended_catalogue(db)
     finally:
         db.close()
     yield

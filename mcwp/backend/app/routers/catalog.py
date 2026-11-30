@@ -6,9 +6,9 @@ from sqlalchemy.orm import Session
 from ..auth import get_current_user, require_role
 from ..calculation import recommend_products
 from ..database import get_db
-from ..models import Manufacturer, Price, Product, Protocol, Supplier, User, Workflow
+from ..models import Category, Manufacturer, Price, Product, Protocol, Supplier, User, Workflow
 from ..schemas import RecommendationRequest
-from ..serializers import price_to_dict, product_to_dict, protocol_to_dict
+from ..serializers import category_to_dict, price_to_dict, product_to_dict, protocol_to_dict
 
 router = APIRouter(prefix="/api", tags=["Product & Protocol Database"])
 
@@ -18,6 +18,14 @@ def list_manufacturers(db: Session = Depends(get_db), _: User = Depends(get_curr
     return [
         {"id": m.id, "name": m.name, "website": m.website, "country": m.country}
         for m in db.query(Manufacturer).order_by(Manufacturer.name).all()
+    ]
+
+
+@router.get("/categories")
+def list_categories(db: Session = Depends(get_db), _: User = Depends(get_current_user)):
+    return [
+        category_to_dict(c)
+        for c in db.query(Category).order_by(Category.sort_order, Category.name).all()
     ]
 
 
@@ -42,20 +50,38 @@ def list_workflows(db: Session = Depends(get_db), _: User = Depends(get_current_
 @router.get("/products")
 def list_products(
     category: Optional[str] = None,
+    category_code: Optional[str] = None,
+    category_id: Optional[int] = None,
     manufacturer_id: Optional[int] = None,
     nucleic_acid_type: Optional[str] = None,
     sample_type: Optional[str] = None,
     extraction_method: Optional[str] = None,
     workflow_code: Optional[str] = None,
+    verification_status: Optional[str] = None,
+    product_type: Optional[str] = None,
     q: Optional[str] = None,
     db: Session = Depends(get_db),
     _: User = Depends(get_current_user),
 ):
     query = db.query(Product).filter(Product.is_active.is_(True))
-    if category:
-        query = query.filter(Product.category.ilike(f"%{category}%"))
+    if category_code or category_id:
+        selected = db.query(Category)
+        selected = selected.filter(Category.code == category_code) if category_code else selected.filter(Category.id == category_id)
+        parent = selected.first()
+        if not parent:
+            return []
+        names = {parent.name}
+        children = db.query(Category).filter(Category.parent_code == parent.code).all()
+        names.update(child.name for child in children)
+        query = query.filter(Product.category.in_(names))
+    elif category:
+        query = query.filter(Product.category == category)
     if manufacturer_id:
         query = query.filter(Product.manufacturer_id == manufacturer_id)
+    if verification_status:
+        query = query.filter(Product.verification_status == verification_status.lower())
+    if product_type:
+        query = query.filter(Product.product_type == product_type.lower())
     if nucleic_acid_type:
         query = query.filter(Product.nucleic_acid_type.in_([nucleic_acid_type.upper(), "BOTH", "DNA/RNA"]))
     if extraction_method:
@@ -83,7 +109,9 @@ def get_product(product_id: int, db: Session = Depends(get_db), _: User = Depend
 @router.post("/products/recommend")
 def recommend(payload: RecommendationRequest, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
     workflow = db.query(Workflow).filter(Workflow.code == payload.workflow_code).first()
-    products = db.query(Product).filter(Product.is_active.is_(True)).all()
+    products = db.query(Product).filter(
+        Product.is_active.is_(True), Product.verification_status == "verified"
+    ).all()
     if workflow:
         matching = [p for p in products if any(pr.workflow_id == workflow.id for pr in p.protocols)]
         if matching:
@@ -92,7 +120,7 @@ def recommend(payload: RecommendationRequest, db: Session = Depends(get_db), _: 
     return {
         "criteria": criteria,
         "recommendations": recommend_products(products, criteria),
-        "warning": "Recommendations use recorded manufacturer specification fields only. Verify the datasheet and current supplier quotation before ordering.",
+        "warning": "Recommendations only include verified specifications. Proposed master-catalogue rows are browse-only until their catalogue number, pack size, availability and price are verified.",
     }
 
 

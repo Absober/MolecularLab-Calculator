@@ -1,6 +1,77 @@
 from typing import Any
 
-from .models import Calculation, Inventory, Price, Product, Protocol
+from .master_catalogue import CATEGORIES
+from .models import (
+    Calculation, Category, Inventory, Price, Product, ProductSpecification, Protocol,
+)
+
+_CATEGORY_CODES = {category["name"]: category["code"] for category in CATEGORIES}
+
+
+def category_to_dict(category: Category) -> dict:
+    return {
+        "id": category.id,
+        "code": category.code,
+        "name": category.name,
+        "parent_code": category.parent_code,
+        "sort_order": category.sort_order,
+    }
+
+
+def specification_to_dict(spec: ProductSpecification) -> dict:
+    return {
+        "id": spec.id,
+        "product_id": spec.product_id,
+        "key": spec.key,
+        "value": spec.value,
+        "source_url": spec.source_url,
+        "verification_status": spec.verification_status,
+        "last_verified": str(spec.last_verified) if spec.last_verified else None,
+        "supplier": spec.supplier,
+    }
+
+
+def build_specifications_from_product(p: Product) -> list[dict[str, Any]]:
+    """Present every required specification field, including missing ones."""
+    prices = list(p.prices)
+    price_value = ", ".join(f"{pr.amount} {pr.currency_code}" for pr in prices) or "Not recorded"
+    supplier_value = ", ".join(sorted({
+        pr.supplier.name for pr in prices if pr.supplier and pr.supplier.name
+    })) or "Not recorded"
+    currency_value = ", ".join(sorted({pr.currency_code for pr in prices})) or "Not recorded"
+    components = ", ".join(
+        f"{component.name} ({component.quantity} {component.unit})" for component in p.components
+    ) or "Not recorded"
+    values = [
+        ("Catalogue number", p.catalogue_number or "Not recorded — verify the official SKU"),
+        ("Category", p.category),
+        ("Subcategory", "Not separately recorded"),
+        ("Nucleic acid type", p.nucleic_acid_type or "Not recorded"),
+        ("Sample compatibility", ", ".join(p.sample_types or []) or "Not recorded"),
+        ("Platform compatibility", ", ".join(p.instrument_compatibility or []) or "Not recorded"),
+        ("Pack size", p.pack_size_label or f"{p.pack_quantity} {p.pack_unit}"),
+        ("Components", components),
+        ("Protocol", p.protocol_url or "Not recorded"),
+        ("Datasheet", p.datasheet_url or "Not recorded"),
+        ("Storage conditions", p.storage_condition or "Not recorded"),
+        ("Shelf life", p.shelf_life or "Not recorded"),
+        ("Supplier", supplier_value),
+        ("Price", price_value),
+        ("Currency", currency_value),
+        ("Last verified", "Not recorded"),
+        ("Availability", "Not recorded — confirm current availability"),
+    ]
+    return [
+        {
+            "key": key,
+            "value": value,
+            "source_url": p.datasheet_url,
+            "verification_status": p.verification_status or "needs_verification",
+            "last_verified": None,
+            "supplier": None,
+        }
+        for key, value in values
+    ]
 
 
 def product_to_dict(p: Product, detailed: bool = False) -> dict:
@@ -11,6 +82,7 @@ def product_to_dict(p: Product, detailed: bool = False) -> dict:
         "manufacturer": p.manufacturer.name if p.manufacturer else None,
         "manufacturer_id": p.manufacturer_id,
         "category": p.category,
+        "category_code": _CATEGORY_CODES.get(p.category),
         "product_type": p.product_type,
         "pack_size_label": p.pack_size_label,
         "pack_quantity": p.pack_quantity,
@@ -41,6 +113,10 @@ def product_to_dict(p: Product, detailed: bool = False) -> dict:
             for c in p.components
         ]
         data["prices"] = [price_to_dict(pr) for pr in p.prices]
+        data["specifications"] = (
+            [specification_to_dict(spec) for spec in p.specifications]
+            if p.specifications else build_specifications_from_product(p)
+        )
     return data
 
 

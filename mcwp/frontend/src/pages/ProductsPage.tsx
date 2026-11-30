@@ -1,22 +1,35 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, ExternalLink, Search, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, ArrowUpRight, ExternalLink, Search, ShieldCheck } from 'lucide-react'
 import { api, errorDetail, formatMoney } from '../lib/api'
-import type { Manufacturer, Price, Product } from '../lib/types'
+import type { Category, Manufacturer, Price, Product } from '../lib/types'
 import { Badge, Card, EmptyState, ErrorBox, Field, Input, Loading, PageHeader, Select, VerificationBadge } from '../components/ui'
+
+const PAGE_SIZE = 60
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([])
   const [manufacturers, setManufacturers] = useState<Manufacturer[]>([])
+  const [categories, setCategories] = useState<Category[]>([])
+  const [categoryNames, setCategoryNames] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
   const [manufacturerId, setManufacturerId] = useState('')
+  const [verification, setVerification] = useState('')
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [selected, setSelected] = useState<Product | null>(null)
 
   useEffect(() => {
-    Promise.all([api.products(), api.manufacturers()])
-      .then(([productData, manufacturerData]) => { setProducts(productData); setManufacturers(manufacturerData) })
+    Promise.all([api.products(), api.manufacturers(), api.categories()])
+      .then(([productData, manufacturerData, categoryData]) => {
+        setProducts(productData)
+        setManufacturers(manufacturerData)
+        setCategories(categoryData)
+        const names = new Set(categoryData.map((item) => item.name))
+        productData.forEach((product) => names.add(product.category))
+        setCategoryNames(Array.from(names).sort())
+      })
       .catch((err) => setError(errorDetail(err)))
       .finally(() => setLoading(false))
   }, [])
@@ -28,7 +41,9 @@ export default function ProductsPage() {
         q: query,
         category: category || undefined,
         manufacturer_id: manufacturerId ? Number(manufacturerId) : undefined,
+        verification_status: verification || undefined,
       }))
+      setVisibleCount(PAGE_SIZE)
     } catch (err) {
       setError(errorDetail(err))
     } finally {
@@ -44,30 +59,54 @@ export default function ProductsPage() {
     }
   }
 
-  const categories = Array.from(new Set(products.map((p) => p.category))).sort()
+  const categoryOptions = [
+    ...categories.map((item) => ({ name: item.name, parent: item.parent_code })),
+    ...categoryNames.filter((name) => !categories.some((item) => item.name === name)).map((name) => ({ name, parent: null })),
+  ]
+  const visibleProducts = products.slice(0, visibleCount)
+  const unverifiedCount = products.filter((product) => product.verification_status !== 'verified').length
 
   return (
     <>
       <PageHeader
         title="Kit & reagent database"
-        subtitle="Manufacturer catalogue numbers, pack capacities and specification sources. Unverified records are visibly flagged and must be checked against the current datasheet."
+        subtitle="Manufacturer catalogue numbers, pack capacities and specification sources across the full sample-to-sequencing workflow."
       />
 
       {error && <div className="mb-4"><ErrorBox message={error} /></div>}
 
+      <div className="mb-5 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <AlertTriangle size={18} className="mt-0.5 shrink-0" />
+        <div>
+          <p className="font-bold">Proposed master catalogue — browse only, not a verified price list</p>
+          <p className="mt-1">
+            {unverifiedCount} of {products.length} displayed records need verification. No catalogue number,
+            pack size, availability, protocol, datasheet or price was invented for these entries. Confirm each
+            product against the current manufacturer documentation and a supplier quotation before costing or ordering.
+          </p>
+        </div>
+      </div>
+
       <Card className="mb-5">
-        <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_auto] md:items-end">
+        <div className="grid gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-end">
           <Field label="Search name or catalogue number"><Input value={query} placeholder="e.g. 69504, Q5, SYBR" onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && applyFilters()} /></Field>
-          <Field label="Category">
+          <Field label="Workflow category">
             <Select value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value="">All categories</option>
-              {categories.map((item) => <option key={item}>{item}</option>)}
+              {categoryOptions.map((item) => <option key={item.name} value={item.name}>{item.parent ? `↳ ${item.name}` : item.name}</option>)}
             </Select>
           </Field>
           <Field label="Manufacturer">
             <Select value={manufacturerId} onChange={(e) => setManufacturerId(e.target.value)}>
               <option value="">All manufacturers</option>
               {manufacturers.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </Select>
+          </Field>
+          <Field label="Verification">
+            <Select value={verification} onChange={(e) => setVerification(e.target.value)}>
+              <option value="">All records</option>
+              <option value="verified">Verified only</option>
+              <option value="needs_verification">Needs verification</option>
             </Select>
           </Field>
           <button className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800" onClick={applyFilters}>
@@ -79,37 +118,51 @@ export default function ProductsPage() {
       {loading ? <Loading label="Loading catalogue…" /> : products.length === 0 ? (
         <EmptyState title="No products match" description="Try a different search term or clear the filters." />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {products.map((product) => (
-            <Card key={product.id} className="flex flex-col">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-teal-600">{product.manufacturer}</p>
-                  <h2 className="mt-1 font-bold leading-snug text-navy-900">{product.name}</h2>
-                  <p className="mt-1 text-xs text-slate-500">Cat. {product.catalogue_number || 'not recorded'} · {product.category}</p>
+        <>
+          <p className="mb-3 text-xs text-slate-500">Showing {visibleProducts.length} of {products.length} records</p>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {visibleProducts.map((product) => (
+              <Card key={product.id} className="flex flex-col">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-teal-600">{product.manufacturer}</p>
+                    <h2 className="mt-1 font-bold leading-snug text-navy-900">{product.name}</h2>
+                    <p className="mt-1 text-xs text-slate-500">Cat. {product.catalogue_number || 'not recorded'} · {product.category}</p>
+                  </div>
+                  <VerificationBadge status={product.verification_status} />
                 </div>
-                <VerificationBadge status={product.verification_status} />
-              </div>
-              <div className="mt-4 space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-slate-500">Pack</span><span className="font-medium">{product.pack_quantity} {product.pack_unit}</span></div>
-                {product.sample_capacity && <div className="flex justify-between"><span className="text-slate-500">Capacity</span><span className="font-medium">{product.sample_capacity} ({product.capacity_basis})</span></div>}
-                {product.nucleic_acid_type && <div className="flex justify-between"><span className="text-slate-500">Nucleic acid</span><span className="font-medium">{product.nucleic_acid_type}</span></div>}
-                {product.extraction_method && <div className="flex justify-between"><span className="text-slate-500">Method</span><span className="font-medium">{product.extraction_method}</span></div>}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {product.downstream_compatibility.slice(0, 4).map((item) => <Badge key={item}>{item}</Badge>)}
-              </div>
-              <div className="mt-auto pt-4">
-                {product.prices && product.prices.length > 0 ? (
-                  <p className="text-sm"><span className="text-slate-500">Recorded price: </span><strong>{formatMoney(product.prices[0].amount, product.prices[0].currency_code as 'USD' | 'TZS')}</strong></p>
-                ) : <p className="text-xs text-slate-500">No price recorded — enter a supplier quotation.</p>}
-                <button className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-teal-600 hover:underline" onClick={() => openProduct(product.id)}>
-                  View specification <ArrowUpRight size={15} />
-                </button>
-              </div>
-            </Card>
-          ))}
-        </div>
+                <div className="mt-4 space-y-2 text-sm">
+                  <div className="flex justify-between gap-3"><span className="text-slate-500">Pack</span><span className="text-right font-medium">{product.pack_size_label || `${product.pack_quantity} ${product.pack_unit}`}</span></div>
+                  {product.sample_capacity && <div className="flex justify-between"><span className="text-slate-500">Capacity</span><span className="font-medium">{product.sample_capacity} ({product.capacity_basis})</span></div>}
+                  {product.nucleic_acid_type && <div className="flex justify-between"><span className="text-slate-500">Nucleic acid</span><span className="font-medium">{product.nucleic_acid_type}</span></div>}
+                  {product.extraction_method && <div className="flex justify-between"><span className="text-slate-500">Method</span><span className="font-medium">{product.extraction_method}</span></div>}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {product.downstream_compatibility.slice(0, 4).map((item) => <Badge key={item}>{item}</Badge>)}
+                </div>
+                <div className="mt-auto pt-4">
+                  {product.prices && product.prices.length > 0 ? (
+                    <p className="text-sm">
+                      <span className="text-slate-500">Recorded price: </span>
+                      <strong>{formatMoney(product.prices[0].amount, product.prices[0].currency_code as 'USD' | 'TZS')}</strong>
+                      <span className="ml-2 text-xs text-amber-700">manually entered · unverified</span>
+                    </p>
+                  ) : <p className="text-xs text-slate-500">No price recorded — supplier quotation required; not usable for costing.</p>}
+                  <button className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-teal-600 hover:underline" onClick={() => openProduct(product.id)}>
+                    View specification <ArrowUpRight size={15} />
+                  </button>
+                </div>
+              </Card>
+            ))}
+          </div>
+          {visibleCount < products.length && (
+            <div className="mt-6 text-center">
+              <button className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-navy-800 hover:bg-slate-50" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
+                Show {Math.min(PAGE_SIZE, products.length - visibleCount)} more
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {selected && (
@@ -128,19 +181,20 @@ export default function ProductsPage() {
 
             {selected.notes && <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">{selected.notes}</p>}
 
-            <h3 className="mt-6 font-bold text-navy-900">Specification</h3>
+            <h3 className="mt-6 font-bold text-navy-900">Specification fields</h3>
             <div className="mt-2 divide-y divide-slate-100 text-sm">
-              {[
-                ['Pack size', selected.pack_size_label || `${selected.pack_quantity} ${selected.pack_unit}`],
-                ['Capacity basis', selected.capacity_basis || '—'],
-                ['Sample types', selected.sample_types.join(', ') || 'not recorded'],
-                ['Downstream', selected.downstream_compatibility.join(', ') || 'not recorded'],
-                ['Instruments', selected.instrument_compatibility.join(', ') || 'not recorded'],
-                ['Storage', selected.storage_condition || 'not recorded'],
-                ['Shelf life', selected.shelf_life || 'not recorded'],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 py-2"><span className="text-slate-500">{label}</span><span className="text-right">{value}</span></div>
+              {(selected.specifications || []).map((spec, index) => (
+                <div key={`${spec.key}-${index}`} className="flex justify-between gap-4 py-2">
+                  <span className="text-slate-500">{spec.key}</span>
+                  <span className="text-right">
+                    {spec.value || '—'}
+                    {spec.verification_status !== 'verified' && <span className="ml-2 text-xs text-amber-700">unverified</span>}
+                  </span>
+                </div>
               ))}
+              {(!selected.specifications || selected.specifications.length === 0) && (
+                <p className="py-2 text-slate-500">No specification fields recorded.</p>
+              )}
             </div>
 
             {selected.components && selected.components.length > 0 && (
@@ -169,13 +223,13 @@ export default function ProductsPage() {
                 <div key={price.id} className="rounded-lg border border-slate-200 p-3 text-sm">
                   <div className="flex justify-between gap-3">
                     <strong>{formatMoney(price.amount, price.currency_code as 'USD' | 'TZS')}</strong>
-                    <Badge tone={price.price_source === 'manually_entered' ? 'amber' : 'green'}>{price.price_source}</Badge>
+                    <Badge tone="amber">{price.price_source || 'price'} · unverified</Badge>
                   </div>
                   <p className="mt-1 text-xs text-slate-500">{price.supplier || 'Supplier not recorded'} · {price.quote_date || 'Date not recorded'}</p>
                   {price.note && <p className="mt-2 text-xs leading-relaxed text-amber-800">{price.note}</p>}
                 </div>
               ))}
-              {(!selected.prices || selected.prices.length === 0) && <p className="text-sm text-slate-500">No price recorded.</p>}
+              {(!selected.prices || selected.prices.length === 0) && <p className="text-sm text-slate-500">No price recorded. Obtain a current supplier quotation before costing.</p>}
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">

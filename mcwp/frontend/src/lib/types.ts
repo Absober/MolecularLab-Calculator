@@ -20,6 +20,25 @@ export interface Manufacturer {
   country?: string
 }
 
+export interface Category {
+  id: number
+  code: string
+  name: string
+  parent_code?: string | null
+  sort_order?: number
+}
+
+export interface ProductSpecification {
+  id?: number
+  product_id?: number
+  key: string
+  value?: string | null
+  source_url?: string | null
+  verification_status: string
+  last_verified?: string | null
+  supplier?: string | null
+}
+
 export interface Price {
   id: number
   product_id: number
@@ -39,6 +58,8 @@ export interface Product {
   manufacturer?: string | null
   manufacturer_id: number
   category: string
+  category_code?: string | null
+  catalogue_source?: 'seeded_baseline' | 'proposed_master_catalogue'
   product_type: string
   pack_size_label?: string | null
   pack_quantity: number
@@ -60,6 +81,7 @@ export interface Product {
   is_active: boolean
   components?: Array<Record<string, unknown>>
   prices?: Price[]
+  specifications?: ProductSpecification[]
 }
 
 export interface ProtocolReagent {
