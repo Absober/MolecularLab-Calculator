@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Designing a defensible experiment">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Designing a defensible experiment</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Biological replicates, randomisation and a pre-specified analysis plan protect your conclusions.</text>
+    <g transform="translate(54 126)" font-family="Segoe UI, Arial, sans-serif">
+    <g>
+      <rect width="240" height="96" rx="12" fill="#0f172a"/>
+      <text x="16" y="28" fill="#5eead4" font-size="12" font-weight="700">1 · Question</text>
+      <text x="16" y="50" fill="#e2e8f0" font-size="11">State the hypothesis and the</text>
+      <text x="16" y="66" fill="#e2e8f0" font-size="11">measure that will test it.</text>
+      <text x="16" y="82" fill="#94a3b8" font-size="10">Avoid vague "see what happens".</text>
+    </g>
+    <g transform="translate(260 0)">
+      <rect width="240" height="96" rx="12" fill="#0f766e"/>
+      <text x="16" y="28" fill="#ccfbf1" font-size="12" font-weight="700">2 · Design</text>
+      <text x="16" y="50" fill="#e2e8f0" font-size="11">Set sample size, replicates,</text>
+      <text x="16" y="66" fill="#e2e8f0" font-size="11">controls and randomisation.</text>
+      <text x="16" y="82" fill="#a7f3d0" font-size="10">Pre-register the analysis plan.</text>
+    </g>
+    <g transform="translate(0 112)">
+      <rect width="240" height="96" rx="12" fill="#1d4ed8"/>
+      <text x="16" y="28" fill="#dbeafe" font-size="12" font-weight="700">3 · Execute</text>
+      <text x="16" y="50" fill="#e2e8f0" font-size="11">Follow the manufacturer protocol;</text>
+      <text x="16" y="66" fill="#e2e8f0" font-size="11">record deviations and lot numbers.</text>
+      <text x="16" y="82" fill="#bfdbfe" font-size="10">Keep a complete run log.</text>
+    </g>
+    <g transform="translate(260 112)">
+      <rect width="240" height="96" rx="12" fill="#be123c"/>
+      <text x="16" y="28" fill="#ffe4e6" font-size="12" font-weight="700">4 · Report</text>
+      <text x="16" y="50" fill="#fff1f2" font-size="11">Show all data, uncertainty and</text>
+      <text x="16" y="66" fill="#fff1f2" font-size="11">exclusions — not only best results.</text>
+      <text x="16" y="82" fill="#fecdd3" font-size="10">Costs retain their provenance.</text>
+    </g>
+  </g>
+  <g transform="translate(54 340)" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">
+    <text x="0" y="0"><tspan font-weight="700" fill="#0f172a">Replicates:</tspan> technical replicates measure precision; biological replicates support inference.</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

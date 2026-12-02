@@ -8,6 +8,8 @@ import {
   ClipboardList,
   Database,
   FileBarChart,
+  GraduationCap,
+  Images,
   Mail,
   MessageCircle,
   Phone,
@@ -17,6 +19,10 @@ import { Button, Card, Field, Input, Textarea } from '../components/ui'
 import labAfrica from '../assets/lab-africa.jpg'
 import labHero from '../assets/lab-hero.jpg'
 import labUsa from '../assets/lab-usa.jpg'
+import pcrDiagram from '../assets/understanding/pcr-cycles.svg'
+import gelDiagram from '../assets/understanding/gel-electrophoresis.svg'
+import qpcrDiagram from '../assets/understanding/qpcr-amplification.svg'
+import dnaDiagram from '../assets/understanding/dna-base-pairing.svg'
 
 const supportEmail = 'njowoka.augustino@gmail.com'
 const supportPhoneDisplay = '+255 657 858 676'
@@ -125,6 +131,7 @@ export default function LandingPage() {
             <a className="hover:text-teal-600" href="#labs">Labs</a>
             <a className="hover:text-teal-600" href="#how-it-works">How it works</a>
             <a className="hover:text-teal-600" href="#modules">Modules</a>
+            <Link className="hover:text-teal-600" to="/understanding">Learn</Link>
             <a className="hover:text-teal-600" href="#support">Support</a>
           </nav>
           <div className="flex items-center gap-2">
@@ -297,6 +304,49 @@ export default function LandingPage() {
           </div>
         </section>
 
+        <section id="learn" className="scroll-mt-20 bg-slate-900 py-16 text-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-teal-300">Understanding molecular biology</p>
+              <h2 className="mt-2 text-3xl font-bold">Learn the science behind every step</h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300">
+                A free, public learning library with 18 original and public-domain pictures, explanatory videos,
+                free and paid books, lecture presentations and a plain-language glossary — from the double helix to
+                qPCR, sequencing and CRISPR.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3 text-sm">
+                <span className="rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 font-semibold text-teal-200"><Images size={14} className="mr-1 inline" /> 18 pictures</span>
+                <span className="rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 font-semibold text-teal-200">10 videos</span>
+                <span className="rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 font-semibold text-teal-200">9 books</span>
+                <span className="rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 font-semibold text-teal-200">4 lecture collections</span>
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link to="/understanding">
+                  <Button className="gap-2 bg-teal-500 text-white hover:bg-teal-400">Open the learning library <ArrowRight size={16} /></Button>
+                </Link>
+                <Link to="/understanding#videos">
+                  <Button variant="ghost" className="border-white/20 bg-white/5 text-white hover:bg-white/10">Watch a video</Button>
+                </Link>
+              </div>
+              <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-400">
+                <GraduationCap size={15} className="mt-0.5 shrink-0 text-teal-300" />
+                Educational content only. Calculations in MCWP still use manufacturer specifications and flag anything unverified.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {[dnaDiagram, pcrDiagram, gelDiagram, qpcrDiagram].map((src, index) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  className={index === 0 ? 'col-span-2 aspect-[16/7] w-full rounded-xl border border-white/10 object-cover' : 'aspect-square w-full rounded-xl border border-white/10 object-cover'}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="support" className="bg-navy-950 py-16 text-white">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
@@ -360,6 +410,7 @@ export default function LandingPage() {
           <p className="flex flex-wrap items-center gap-4">
             <a className="hover:text-teal-600" href={`tel:${supportPhoneDial}`}>{supportPhoneDisplay}</a>
             <a className="hover:text-teal-600" href={`mailto:${supportEmail}`}>{supportEmail}</a>
+            <Link className="hover:text-teal-600" to="/understanding">Learn</Link>
             <Link className="hover:text-teal-600" to="/register">Register now</Link>
             <Link className="hover:text-teal-600" to="/login">Sign in</Link>
           </p>

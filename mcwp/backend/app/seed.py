@@ -538,3 +538,131 @@ def seed_database(db: Session) -> None:
         },
     ))
     db.commit()
+
+
+def ensure_manufacturer_protocols(db: Session) -> int:
+    """Add manufacturer protocols that may be missing from an existing database.
+
+    Databases created before these protocols were catalogued already contain the
+    products, so they would otherwise never receive the new records: seed_database
+    exits as soon as a user exists.  This function is intentionally idempotent and
+    only inserts a protocol when the same product/name pair is absent.
+    """
+    added = 0
+
+    def add_if_missing(product, workflow_code, name, version, source, **kwargs):
+        nonlocal added
+        if product is None:
+            return
+        workflow = db.query(Workflow).filter(Workflow.code == workflow_code).first()
+        if workflow is None:
+            return
+        existing = db.query(Protocol).filter(
+            Protocol.product_id == product.id, Protocol.name == name
+        ).first()
+        if existing is not None:
+            return
+        _protocol(db, product, workflow_code, name, version, source, **kwargs)
+        added += 1
+
+    quick_load_taq = db.query(Product).filter(Product.catalogue_number == "M0271S").first()
+    add_if_missing(
+        quick_load_taq,
+        "pcr",
+        "Quick-Load Taq 2X Master Mix – manufacturer protocol",
+        "NEB M0271 protocol",
+        "https://www.neb.com/en/protocols/protocol-for-quick-load-taq-2x-master-mix-m0271",
+        reaction_volume_ul=25,
+        mastermix_x=2,
+        notes=(
+            "Reaction composition (25 µl: 12.5 µl 2X master mix, 0.5 µl each "
+            "10 µM primer, template, water to 25 µl) and cycling conditions are "
+            "from the NEB M0271 protocol. The product pack size remains unverified."
+        ),
+        reagents=[
+            {"name": "Quick-Load Taq 2X Master Mix", "role": "mastermix",
+             "volume_per_reaction_ul": 12.5},
+            {"name": "Forward primer (10 µM)", "role": "primer",
+             "volume_per_reaction_ul": 0.5, "final_concentration": 0.2,
+             "concentration_unit": "µM"},
+            {"name": "Reverse primer (10 µM)", "role": "primer",
+             "volume_per_reaction_ul": 0.5, "final_concentration": 0.2,
+             "concentration_unit": "µM"},
+            {"name": "Template DNA", "role": "template", "is_variable_volume": True},
+            {"name": "Nuclease-free water", "role": "water", "is_variable_volume": True},
+        ],
+        steps=[
+            {"name": "Reaction setup",
+             "description": "Combine 12.5 µl 2X master mix, 0.5 µl each 10 µM primer, template and nuclease-free water to 25 µl."},
+            {"name": "Initial denaturation", "temperature_c": "95°C", "duration": "30 seconds"},
+            {"name": "30 cycles — denaturation", "temperature_c": "95°C", "duration": "15–30 seconds"},
+            {"name": "30 cycles — annealing", "temperature_c": "45–68°C", "duration": "15–60 seconds"},
+            {"name": "30 cycles — extension", "temperature_c": "68°C", "duration": "1 minute per kb"},
+            {"name": "Final extension", "temperature_c": "68°C", "duration": "5 minutes"},
+        ],
+    )
+
+    iscript = db.query(Product).filter(Product.catalogue_number == "1708840").first()
+    add_if_missing(
+        iscript,
+        "rt_pcr",
+        "iScript Reverse Transcription Supermix – 20 µl reaction",
+        "Bio-Rad 10020178/4106228",
+        "https://www.bio-rad.com/webroot/web/pdf/lsr/literature/10020178.pdf",
+        reaction_volume_ul=20,
+        mastermix_x=5,
+        notes=(
+            "Use 15 µl 5X iScript supermix with 5 µl RNA (up to 1 µg total RNA) "
+            "for a 20 µl reaction; adjust with nuclease-free water when the RNA "
+            "volume is lower. Priming 25°C/5 min, reverse transcription 46°C/20 min, "
+            "RT inactivation 95°C/1 min, optional hold 4°C."
+        ),
+        reagents=[
+            {"name": "iScript Reverse Transcription Supermix (5X)", "role": "mastermix",
+             "volume_per_reaction_ul": 15},
+            {"name": "RNA template", "role": "template", "volume_per_reaction_ul": 5,
+             "is_variable_volume": True},
+            {"name": "Nuclease-free water", "role": "water", "is_variable_volume": True},
+        ],
+        steps=[
+            {"name": "Priming", "temperature_c": "25°C", "duration": "5 minutes"},
+            {"name": "Reverse transcription", "temperature_c": "46°C", "duration": "20 minutes"},
+            {"name": "RT inactivation", "temperature_c": "95°C", "duration": "1 minute"},
+            {"name": "Optional hold", "temperature_c": "4°C", "duration": "hold"},
+        ],
+    )
+
+    loading_dye = db.query(Product).filter(Product.catalogue_number == "B7024S").first()
+    add_if_missing(
+        loading_dye,
+        "gel_electrophoresis",
+        "NEB DNA loading dye – agarose gel detection protocol",
+        "NEB B7024 protocol",
+        "https://www.neb.com/en-us/protocols/protocol-for-all-dna-loading-dyes-b7024",
+        reaction_volume_ul=30,
+        notes=(
+            "The NEB protocol covers preparation of the loading sample. Agarose "
+            "percentage, running voltage, staining and imaging are laboratory-"
+            "validated conditions and are not supplied as manufacturer specifications."
+        ),
+        reagents=[
+            {"name": "DNA sample", "role": "template", "is_variable_volume": True},
+            {"name": "Gel Loading Dye, Purple (6X)", "role": "reagent",
+             "volume_per_reaction_ul": 5},
+            {"name": "Nuclease-free water", "role": "water", "is_variable_volume": True},
+        ],
+        steps=[
+            {"name": "Prepare loading sample",
+             "description": "For a 30 µl loading sample, mix DNA, 5 µl 6X Gel Loading Dye and nuclease-free water to 30 µl."},
+            {"name": "Load the gel",
+             "description": "Load the prepared sample into the agarose gel wells alongside the DNA ladder."},
+            {"name": "Electrophorese",
+             "description": "Run the gel under the laboratory's validated voltage and time; record the conditions."},
+            {"name": "Visualise",
+             "description": "Image the gel with the validated stain and transilluminator."},
+        ],
+    )
+
+    if added:
+        db.commit()
+    return added

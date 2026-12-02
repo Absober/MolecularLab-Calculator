@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, FlaskConical, Sparkles } from 'lucide-react'
 import { api, errorDetail, formatMoney } from '../lib/api'
+import { protocolLabel, protocolVersionLabel } from '../lib/protocols'
 import type { CostResult, ExchangeRate, Product, ProductRecommendation, Protocol, WarningItem, Workflow } from '../lib/types'
 import {
   Badge, Button, Card, ErrorBox, Field, Input, KeyValue, PageHeader, Select, Textarea, VerificationBadge, WarningList, cx,
@@ -66,6 +67,7 @@ export default function WizardPage() {
   const [gelVolume, setGelVolume] = useState('50')
   const [gelPercent, setGelPercent] = useState('1.5')
   const [gels, setGels] = useState('1')
+  const [gelProtocolId, setGelProtocolId] = useState('')
   const [qpcrProtocolId, setQpcrProtocolId] = useState('')
   const [detectionResult, setDetectionResult] = useState<Record<string, unknown> | null>(null)
 
@@ -93,6 +95,8 @@ export default function WizardPage() {
         if (pcr) setPcrProtocolId(String(pcr.id))
         const qpcr = protocolData.find((p) => p.workflow_code === 'qpcr')
         if (qpcr) setQpcrProtocolId(String(qpcr.id))
+        const gel = protocolData.find((p) => p.workflow_code === 'gel_electrophoresis')
+        if (gel) setGelProtocolId(String(gel.id))
       })
       .catch((err) => setError(errorDetail(err)))
       .finally(() => setLoading(false))
@@ -101,6 +105,12 @@ export default function WizardPage() {
   const extractionProducts = products.filter((p) => p.category.toLowerCase().includes('extraction'))
   const pcrProtocols = protocols.filter((p) => ['pcr', 'hot_start_pcr', 'high_fidelity_pcr', 'rt_pcr'].includes(p.workflow_code || ''))
   const qpcrProtocols = protocols.filter((p) => ['qpcr', 'rt_qpcr'].includes(p.workflow_code || ''))
+  const gelProtocols = protocols.filter((p) => p.workflow_code === 'gel_electrophoresis')
+
+  const selectedPcrProtocol = protocols.find((p) => String(p.id) === pcrProtocolId)
+  const selectedGelProtocol = protocols.find((p) => String(p.id) === gelProtocolId)
+  const selectedQpcrProtocol = protocols.find((p) => String(p.id) === qpcrProtocolId)
+  const selectedDetectionProtocol = detection === 'gel' ? selectedGelProtocol : selectedQpcrProtocol
 
   const totalSamples = samples.reduce((sum, row) => sum + Number(row.count || 0), 0)
   const totalSampleReactions = samples.reduce((sum, row) => sum + Number(row.count || 0) * Number(row.replicates || 1) + Number(row.controls || 0), 0)
@@ -147,6 +157,7 @@ export default function WizardPage() {
         }))
       } else if (step === 5) {
         if (detection === 'gel') {
+          if (!gelProtocolId) throw new Error('Select a manufacturer detection protocol for the agarose gel.')
           setDetectionResult(await api.gel({
             gel_volume_ml: Number(gelVolume),
             agarose_concentration_pct: Number(gelPercent),
@@ -179,6 +190,24 @@ export default function WizardPage() {
     } finally {
       setBusy(false)
     }
+  }
+
+  function stepBlocker(target: number): string | null {
+    if (target >= 4 && !extractionProductId) return 'Select a manufacturer-specific extraction kit before continuing.'
+    if (target >= 5 && !pcrProtocolId) return 'Select a manufacturer amplification protocol before continuing.'
+    if (target >= 6 && detection === 'gel' && !gelProtocolId) return 'Select a manufacturer detection protocol for the agarose gel.'
+    if (target >= 6 && detection === 'qpcr' && !qpcrProtocolId) return 'Select a manufacturer qPCR protocol.'
+    return null
+  }
+
+  function goToStep(target: number) {
+    const blocker = stepBlocker(target)
+    if (blocker) {
+      setError(blocker)
+      return
+    }
+    setError('')
+    setStep(target)
   }
 
   async function recommendKits() {
@@ -271,7 +300,16 @@ export default function WizardPage() {
     }
     appendStage(samples[0]?.nucleic_acid_type === 'RNA' ? 'rna_extraction' : 'dna_extraction', extractionProductId ? Number(extractionProductId) : undefined, undefined, { wastage_pct: Number(wastage) / 100 })
     appendStage('pcr', pcrProtocol?.product_id, pcrProtocolId ? Number(pcrProtocolId) : undefined, { reaction_volume_ul: Number(reactionVolume) })
-    appendStage(detection === 'gel' ? 'gel_electrophoresis' : 'qpcr', undefined, detection === 'qpcr' && qpcrProtocolId ? Number(qpcrProtocolId) : undefined, detectionResult || {})
+    appendStage(
+      detection === 'gel' ? 'gel_electrophoresis' : 'qpcr',
+      undefined,
+      detection === 'gel' && gelProtocolId
+        ? Number(gelProtocolId)
+        : detection === 'qpcr' && qpcrProtocolId
+          ? Number(qpcrProtocolId)
+          : undefined,
+      detectionResult || {},
+    )
     if (includeSequencing) appendStage('dna_sequencing', undefined, undefined, sequencingResult || {})
 
     const project = await api.createExperiment({
@@ -302,12 +340,19 @@ export default function WizardPage() {
         extraction_product_id: extractionProductId,
         pcr_protocol_id: pcrProtocolId,
         detection,
+        gel_protocol_id: detection === 'gel' ? gelProtocolId : undefined,
+        qpcr_protocol_id: detection === 'qpcr' ? qpcrProtocolId : undefined,
         include_sequencing: includeSequencing,
       },
       result: { totals: costs, extraction: extractionResult, pcr: pcrResult, detection: detectionResult, sequencing: sequencingResult },
       protocol_versions: {
         pcr: pcrProtocol ? { id: pcrProtocol.id, version: pcrProtocol.version } : {},
-        qpcr: qpcrProtocols.find((p) => String(p.id) === qpcrProtocolId)?.version || {},
+        gel: detection === 'gel' && selectedGelProtocol
+          ? { id: selectedGelProtocol.id, version: selectedGelProtocol.version }
+          : {},
+        qpcr: detection === 'qpcr' && selectedQpcrProtocol
+          ? { id: selectedQpcrProtocol.id, version: selectedQpcrProtocol.version }
+          : {},
       },
       price_snapshot: costs.line_items || [],
     })
@@ -330,7 +375,7 @@ export default function WizardPage() {
           return (
             <button
               key={item.title}
-              onClick={() => setStep(number)}
+              onClick={() => goToStep(number)}
               className={cx(
                 'rounded-xl border p-3 text-left transition',
                 active ? 'border-teal-500 bg-teal-500 text-white' : complete ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200 bg-white',
@@ -407,13 +452,25 @@ export default function WizardPage() {
 
               {step === 4 && (
                 <div className="grid gap-4 md:grid-cols-2">
-                  <Field label="Amplification protocol" className="md:col-span-2">
+                  <Field label="Amplification protocol" className="md:col-span-2" hint="The product manufacturer and protocol version are carried through to the saved budget.">
                     <Select value={pcrProtocolId} onChange={(e) => setPcrProtocolId(e.target.value)}>
                       <option value="">Select a manufacturer protocol</option>
-                      {pcrProtocols.map((protocol) => <option key={protocol.id} value={protocol.id}>{protocol.product_name} — {protocol.name}</option>)}
+                      {pcrProtocols.map((protocol) => <option key={protocol.id} value={protocol.id}>{protocolLabel(protocol)} — {protocol.name}</option>)}
                     </Select>
                   </Field>
                   <Field label="Reaction volume (µL)"><Input type="number" value={reactionVolume} onChange={(e) => setReactionVolume(e.target.value)} /></Field>
+                  {selectedPcrProtocol && (
+                    <div className="md:col-span-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone="teal">{selectedPcrProtocol.manufacturer || 'Manufacturer not recorded'}</Badge>
+                        <VerificationBadge status={selectedPcrProtocol.verification_status} />
+                      </div>
+                      <p className="mt-2 font-semibold text-navy-900">{protocolVersionLabel(selectedPcrProtocol)}</p>
+                      {selectedPcrProtocol.source_url && (
+                        <a className="mt-1 inline-block text-teal-700 underline" href={selectedPcrProtocol.source_url} target="_blank" rel="noreferrer">Manufacturer protocol source</a>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -426,19 +483,42 @@ export default function WizardPage() {
                     </Select>
                   </Field>
                   {detection === 'gel' ? (
-                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                      <Field label="Gel volume (mL)"><Input type="number" value={gelVolume} onChange={(e) => setGelVolume(e.target.value)} /></Field>
-                      <Field label="Agarose %"><Input type="number" step="0.1" value={gelPercent} onChange={(e) => setGelPercent(e.target.value)} /></Field>
-                      <Field label="Gels"><Input type="number" value={gels} onChange={(e) => setGels(e.target.value)} /></Field>
-                      <Field label="Samples per gel"><Input type="number" value={totalSampleReactions} readOnly /></Field>
-                    </div>
+                    <>
+                      <Field label="Gel detection protocol" hint="Required. The selected manufacturer's loading and detection protocol is recorded with the experiment.">
+                        <Select value={gelProtocolId} onChange={(e) => setGelProtocolId(e.target.value)}>
+                          <option value="">Select a manufacturer detection protocol</option>
+                          {gelProtocols.map((protocol) => <option key={protocol.id} value={protocol.id}>{protocolLabel(protocol)} — {protocol.name}</option>)}
+                        </Select>
+                      </Field>
+                      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                        <Field label="Gel volume (mL)"><Input type="number" value={gelVolume} onChange={(e) => setGelVolume(e.target.value)} /></Field>
+                        <Field label="Agarose %"><Input type="number" step="0.1" value={gelPercent} onChange={(e) => setGelPercent(e.target.value)} /></Field>
+                        <Field label="Gels"><Input type="number" value={gels} onChange={(e) => setGels(e.target.value)} /></Field>
+                        <Field label="Samples per gel"><Input type="number" value={totalSampleReactions} readOnly /></Field>
+                      </div>
+                      <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                        Gel volume, agarose percentage and running conditions are laboratory-validated inputs, not manufacturer specifications. The selected protocol supplies the loading and detection steps.
+                      </div>
+                    </>
                   ) : (
-                    <Field label="qPCR protocol">
+                    <Field label="qPCR protocol" hint="Required. The selected manufacturer's real-time protocol is recorded with the experiment.">
                       <Select value={qpcrProtocolId} onChange={(e) => setQpcrProtocolId(e.target.value)}>
-                        <option value="">Select a protocol</option>
-                        {qpcrProtocols.map((protocol) => <option key={protocol.id} value={protocol.id}>{protocol.product_name} — {protocol.name}</option>)}
+                        <option value="">Select a manufacturer protocol</option>
+                        {qpcrProtocols.map((protocol) => <option key={protocol.id} value={protocol.id}>{protocolLabel(protocol)} — {protocol.name}</option>)}
                       </Select>
                     </Field>
+                  )}
+                  {selectedDetectionProtocol && (
+                    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone="teal">{selectedDetectionProtocol.manufacturer || 'Manufacturer not recorded'}</Badge>
+                        <VerificationBadge status={selectedDetectionProtocol.verification_status} />
+                      </div>
+                      <p className="mt-2 font-semibold text-navy-900">{protocolVersionLabel(selectedDetectionProtocol)}</p>
+                      {selectedDetectionProtocol.source_url && (
+                        <a className="mt-1 inline-block text-teal-700 underline" href={selectedDetectionProtocol.source_url} target="_blank" rel="noreferrer">Manufacturer protocol source</a>
+                      )}
+                    </div>
                   )}
                 </>
               )}
@@ -490,7 +570,7 @@ export default function WizardPage() {
               <div className="flex gap-2">
                 {step >= 3 && step < 7 && <Button type="button" onClick={calculateStep} disabled={busy}>{busy ? 'Calculating…' : 'Calculate step'}</Button>}
                 {step < 7 ? (
-                  <Button type="button" variant="secondary" onClick={() => setStep((s) => Math.min(7, s + 1))}>Next <ArrowRight size={16} /></Button>
+                  <Button type="button" variant="secondary" onClick={() => goToStep(Math.min(7, step + 1))}>Next <ArrowRight size={16} /></Button>
                 ) : (
                   <Button type="button" onClick={calculateStep} disabled={busy}>{busy ? 'Saving…' : 'Save project & budget'}</Button>
                 )}
@@ -518,10 +598,19 @@ export default function WizardPage() {
                 </div>
                 <div>
                   <p className="font-semibold text-slate-700">Amplification protocol</p>
-                  <p className="text-slate-500">{protocols.find((p) => String(p.id) === pcrProtocolId)?.name || 'Not selected'}</p>
+                  <p className="text-slate-500">{selectedPcrProtocol ? protocolLabel(selectedPcrProtocol) : 'Not selected'}</p>
+                  {selectedPcrProtocol && <p className="text-slate-400">{selectedPcrProtocol.name} · {selectedPcrProtocol.version}</p>}
                 </div>
-                {protocols.find((p) => String(p.id) === pcrProtocolId) && (
-                  <VerificationBadge status={protocols.find((p) => String(p.id) === pcrProtocolId)?.verification_status} />
+                {selectedPcrProtocol && (
+                  <VerificationBadge status={selectedPcrProtocol.verification_status} />
+                )}
+                <div>
+                  <p className="font-semibold text-slate-700">Detection protocol</p>
+                  <p className="text-slate-500">{selectedDetectionProtocol ? protocolLabel(selectedDetectionProtocol) : 'Not selected'}</p>
+                  {selectedDetectionProtocol && <p className="text-slate-400">{selectedDetectionProtocol.name} · {selectedDetectionProtocol.version}</p>}
+                </div>
+                {selectedDetectionProtocol && (
+                  <VerificationBadge status={selectedDetectionProtocol.verification_status} />
                 )}
                 <div>
                   <p className="font-semibold text-slate-700">Exchange rate</p>

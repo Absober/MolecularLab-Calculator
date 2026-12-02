@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Real-time qPCR amplification">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Real-time qPCR amplification</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Fluorescence is measured every cycle; the crossing point (Cq) tracks starting template.</text>
+    <g transform="translate(54 118)" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="0" y="0" width="300" height="220" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <line x1="40" y1="182" x2="282" y2="182" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="40" y1="182" x2="40" y2="24" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="151" y="208" fill="#475569" font-size="11" text-anchor="middle">PCR cycles</text>
+    <text x="14" y="108" fill="#475569" font-size="11" transform="rotate(-90 14 108)" text-anchor="middle">Fluorescence</text>
+    <path d="M40 178 L90 176 L130 170 L160 150 L185 108 L210 68 L235 44 L282 32" fill="none" stroke="#0f766e" stroke-width="3"/>
+    <path d="M40 178 L110 176 L150 168 L180 150 L205 118 L232 84 L258 62 L282 52" fill="none" stroke="#be123c" stroke-width="3" stroke-dasharray="7 4"/>
+    <line x1="40" y1="92" x2="282" y2="92" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="250" y="86" fill="#b45309" font-size="10" font-weight="700">threshold</text>
+    <circle cx="185" cy="108" r="5" fill="#0f766e"/><circle cx="205" cy="118" r="5" fill="#be123c"/>
+    <text x="184" y="130" fill="#0f766e" font-size="10" font-weight="700" text-anchor="middle">Cq</text>
+    <text x="207" y="140" fill="#be123c" font-size="10" font-weight="700" text-anchor="middle">Cq</text>
+  </g>
+  <g transform="translate(384 118)" font-family="Segoe UI, Arial, sans-serif">
+    <text x="0" y="0" fill="#0f172a" font-size="14" font-weight="700">What Cq tells you</text>
+    <g fill="#475569" font-size="12">
+      <text x="0" y="28">• Lower Cq = more starting template.</text>
+      <text x="0" y="52">• A 3.3-cycle shift ≈ 10-fold difference.</text>
+      <text x="0" y="76">• Melt curves check product specificity.</text>
+      <text x="0" y="100">• No-template controls catch contamination.</text>
+    </g>
+    <rect x="0" y="124" width="210" height="84" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="12" y="146" fill="#047857" font-size="12" font-weight="700">Two readouts</text>
+    <text x="12" y="166" fill="#065f46" font-size="11">Absolute quantity via a standard curve,</text>
+    <text x="12" y="182" fill="#065f46" font-size="11">or relative fold-change (ΔΔCq).</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

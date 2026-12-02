@@ -133,6 +133,11 @@ def protocol_to_dict(pr: Protocol, detailed: bool = False) -> dict:
     data = {
         "id": pr.id, "product_id": pr.product_id,
         "product_name": pr.product.name if pr.product else None,
+        "manufacturer": (
+            pr.product.manufacturer.name
+            if pr.product and pr.product.manufacturer else None
+        ),
+        "manufacturer_id": pr.product.manufacturer_id if pr.product else None,
         "workflow_id": pr.workflow_id,
         "workflow_code": pr.workflow.code if pr.workflow else None,
         "name": pr.name, "version": pr.version, "source_url": pr.source_url,

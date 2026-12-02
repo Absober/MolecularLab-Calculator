@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Buffers, pH and reaction chemistry">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Buffers, pH and reaction chemistry</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Buffers resist pH change; Mg²⁺ and salt concentrations strongly affect enzymes.</text>
+    <g transform="translate(54 132)" font-family="Segoe UI, Arial, sans-serif">
+    <line x1="0" y1="148" x2="272" y2="148" stroke="#94a3b8" stroke-width="2"/>
+    <text x="0" y="168" fill="#475569" font-size="11">acidic</text><text x="236" y="168" fill="#475569" font-size="11">basic</text>
+    <rect x="92" y="56" width="86" height="92" rx="10" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="135" y="92" fill="#0f766e" font-size="14" font-weight="700" text-anchor="middle">pH 7.4</text>
+    <text x="135" y="112" fill="#115e59" font-size="10" text-anchor="middle">buffered zone</text>
+    <path d="M0 136 C40 132 70 126 92 124 L178 124 C200 126 230 132 272 136" fill="none" stroke="#0f766e" stroke-width="3"/>
+    <text x="0" y="210" fill="#0f172a" font-size="12" font-weight="700">A buffer holds pH near its pKa.</text>
+  </g>
+  <g transform="translate(356 132)" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">
+    <text x="0" y="0" font-size="14" font-weight="700" fill="#0f172a">Reaction components</text>
+    <text x="0" y="30">• <tspan font-weight="700" fill="#0f766e">Mg²⁺</tspan> — polymerase cofactor.</text>
+    <text x="0" y="54">• <tspan font-weight="700" fill="#0f766e">K⁺ / Na⁺</tspan> — ionic strength.</text>
+    <text x="0" y="78">• <tspan font-weight="700" fill="#0f766e">dNTPs</tspan> — building blocks.</text>
+    <text x="0" y="102">• <tspan font-weight="700" fill="#be123c">Inhibitors</tspan> — salts, ethanol, phenol.</text>
+    <rect x="0" y="124" width="236" height="66" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="12" y="146" fill="#92400e" font-size="11" font-weight="700">Never substitute buffers silently.</text>
+    <text x="12" y="164" fill="#78350f" font-size="11">Use the buffer specified by the enzyme</text>
+    <text x="12" y="180" fill="#78350f" font-size="11">or kit manufacturer.</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

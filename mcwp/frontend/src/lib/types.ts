@@ -111,6 +111,8 @@ export interface Protocol {
   id: number
   product_id: number
   product_name?: string | null
+  manufacturer?: string | null
+  manufacturer_id?: number | null
   workflow_id: number
   workflow_code?: string | null
   name: string
@@ -261,6 +263,17 @@ export interface ExchangeRate {
   verified: boolean
   note?: string | null
   created_at: string
+}
+
+export interface LiveExchangeRate {
+  base: string
+  quote: string
+  rate: number
+  updated_at: string
+  source: string
+  source_url: string
+  verified: boolean
+  note: string
 }
 
 export interface InventoryItem {

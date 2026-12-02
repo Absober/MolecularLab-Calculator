@@ -23,14 +23,15 @@ def main() -> None:
 
     from app.catalogue_seed import seed_extended_catalogue
     from app.database import SessionLocal, init_db
-    from app.models import Category, Manufacturer, Product
-    from app.seed import seed_database
-    from app.serializers import category_to_dict, product_to_dict
+    from app.models import Category, Manufacturer, Product, Protocol, Workflow
+    from app.seed import ensure_manufacturer_protocols, seed_database
+    from app.serializers import category_to_dict, product_to_dict, protocol_to_dict
 
     init_db()
     with SessionLocal() as db:
         seed_database(db)
         seed_extended_catalogue(db)
+        ensure_manufacturer_protocols(db)
         snapshot = {
             "manufacturers": [
                 {"id": m.id, "name": m.name, "website": m.website, "country": m.country}
@@ -41,6 +42,18 @@ def main() -> None:
                 for c in db.query(Category).order_by(Category.sort_order, Category.name).all()
             ],
             "products": [],
+            "protocols": [
+                protocol_to_dict(p, detailed=True)
+                for p in db.query(Protocol).order_by(Protocol.name).all()
+            ],
+            "workflows": [
+                {
+                    "id": w.id, "code": w.code, "name": w.name, "category": w.category,
+                    "description": w.description,
+                    "requires_sequencing_engine": w.requires_sequencing_engine,
+                }
+                for w in db.query(Workflow).order_by(Workflow.category, Workflow.name).all()
+            ],
             "generated_from": "seeded SQLite catalogue (baseline + proposed master catalogue)",
             "warning": (
                 "The master catalogue is a proposed coverage list. Catalogue numbers, "
@@ -59,7 +72,11 @@ def main() -> None:
     OUTPUT_FILE.write_text(
         json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"Wrote {len(snapshot['products'])} products to {OUTPUT_FILE}")
+    print(
+        f"Wrote {len(snapshot['products'])} products, "
+        f"{len(snapshot['protocols'])} protocols and "
+        f"{len(snapshot['workflows'])} workflows to {OUTPUT_FILE}"
+    )
 
 
 if __name__ == "__main__":

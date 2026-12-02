@@ -5,6 +5,7 @@ import type {
   ExperimentProject,
   ExchangeRate,
   InventoryItem,
+  LiveExchangeRate,
   Manufacturer,
   Product,
   ProductRecommendation,
@@ -31,10 +32,19 @@ type StaticCatalogue = {
   manufacturers: Manufacturer[]
   categories: Category[]
   products: Product[]
+  protocols?: Protocol[]
+  workflows?: Workflow[]
   warning: string
 }
 
 const catalogue = masterCatalogue as unknown as StaticCatalogue
+
+const STATIC_RATE = {
+  id: 1, from_code: 'USD', to_code: 'TZS', rate: 2600,
+  effective_date: '2026-11-28', source: 'manually_entered', verified: false,
+  note: 'Illustrative static-demo rate. Verify before official budgets.',
+  created_at: '2026-11-28T00:00:00',
+}
 
 function staticCategoryNames(params: URLSearchParams): string[] | null {
   const wantedId = params.get('category_id')
@@ -46,6 +56,16 @@ function staticCategoryNames(params: URLSearchParams): string[] | null {
   const names = [category.name]
   names.push(...catalogue.categories.filter((c) => c.parent_code === category.code).map((c) => c.name))
   return names
+}
+
+function filterStaticProtocols(params: URLSearchParams): Protocol[] {
+  const productId = params.get('product_id')
+  const workflowCode = params.get('workflow_code')
+  return (catalogue.protocols || []).filter((protocol) => {
+    if (productId && String(protocol.product_id) !== productId) return false
+    if (workflowCode && protocol.workflow_code !== workflowCode) return false
+    return true
+  })
 }
 
 function filterStaticProducts(params: URLSearchParams): Product[] {
@@ -107,19 +127,15 @@ function staticGet(path: string): unknown {
     if (!user) throw new ApiError(401, 'Not signed in')
     return user
   }
-  if (clean === '/api/currency/rates/current') {
-    return {
-      id: 1, from_code: 'USD', to_code: 'TZS', rate: 2600,
-      effective_date: '2026-11-28', source: 'manually_entered', verified: false,
-      note: 'Illustrative static-demo rate. Verify before official budgets.',
-      created_at: '2026-11-28T00:00:00',
-    }
-  }
+  if (clean === '/api/currency/rates/current') return STATIC_RATE
+  if (clean === '/api/currency/rates') return [STATIC_RATE]
   if (clean === '/api/inventory/alerts') {
     return { expired: [], expiring_within_90_days: [], low_stock: [] }
   }
   if (clean === '/api/categories') return catalogue.categories
   if (clean === '/api/manufacturers') return catalogue.manufacturers
+  if (clean === '/api/workflows') return catalogue.workflows || []
+  if (clean === '/api/protocols') return filterStaticProtocols(params)
   if (clean === '/api/products') return filterStaticProducts(params)
   const productMatch = clean.match(/^\/api\/products\/(\d+)$/)
   if (productMatch) {
@@ -127,8 +143,7 @@ function staticGet(path: string): unknown {
     if (!product) throw new ApiError(404, 'Product not found')
     return product
   }
-  if (clean === '/api/protocols' || clean === '/api/workflows'
-    || clean === '/api/suppliers' || clean === '/api/calculations'
+  if (clean === '/api/suppliers' || clean === '/api/calculations'
     || clean === '/api/experiments' || clean === '/api/inventory'
     || clean === '/api/reports' || clean === '/api/users') {
     return []
@@ -269,6 +284,67 @@ export const api = {
   calculations: () => request<SavedCalculation[]>('/api/calculations'),
   calculation: (id: number) => request<SavedCalculation>(`/api/calculations/${id}`),
 
+  liveRate: async (): Promise<LiveExchangeRate> => {
+    const sources: Array<() => Promise<LiveExchangeRate>> = [
+      async () => {
+        const response = await fetch('https://open.er-api.com/v6/latest/USD', {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        })
+        if (!response.ok) throw new Error(`open.er-api.com responded ${response.status}`)
+        const payload = await response.json() as {
+          result?: string
+          time_last_update_utc?: string
+          rates?: Record<string, number>
+        }
+        const rate = payload.rates?.TZS
+        if (payload.result !== 'success' || typeof rate !== 'number' || !Number.isFinite(rate)) {
+          throw new Error('open.er-api.com did not return a USD/TZS rate')
+        }
+        return {
+          base: 'USD', quote: 'TZS', rate,
+          updated_at: payload.time_last_update_utc || new Date().toISOString(),
+          source: 'open.er-api.com',
+          source_url: 'https://open.er-api.com/v6/latest/USD',
+          verified: false,
+          note: 'Indicative market mid-rate. Not a bank or authorised-dealer quotation.',
+        }
+      },
+      async () => {
+        const response = await fetch(
+          'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',
+          { cache: 'no-store', headers: { Accept: 'application/json' } },
+        )
+        if (!response.ok) throw new Error(`currency-api responded ${response.status}`)
+        const payload = await response.json() as {
+          date?: string
+          usd?: Record<string, number>
+        }
+        const rate = payload.usd?.tzs
+        if (typeof rate !== 'number' || !Number.isFinite(rate)) {
+          throw new Error('currency-api did not return a USD/TZS rate')
+        }
+        return {
+          base: 'USD', quote: 'TZS', rate,
+          updated_at: payload.date || new Date().toISOString().slice(0, 10),
+          source: 'currency-api via jsDelivr',
+          source_url: 'https://github.com/fawazahmed0/currency-api',
+          verified: false,
+          note: 'Indicative market mid-rate from a public exchange-rate dataset. Not a bank quotation.',
+        }
+      },
+    ]
+
+    const errors: string[] = []
+    for (const source of sources) {
+      try {
+        return await source()
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : String(error))
+      }
+    }
+    throw new Error(`Live exchange rate is unavailable. ${errors.join(' ')}`)
+  },
   rates: () => request<ExchangeRate[]>('/api/currency/rates'),
   currentRate: () => request<ExchangeRate>('/api/currency/rates/current'),
   addRate: (payload: Record<string, unknown>) =>

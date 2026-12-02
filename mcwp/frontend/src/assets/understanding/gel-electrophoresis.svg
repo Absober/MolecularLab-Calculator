@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Agarose gel electrophoresis">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Agarose gel electrophoresis</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Negatively charged DNA migrates toward the anode; smaller fragments travel further.</text>
+    <g transform="translate(54 118)" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="0" y="0" width="250" height="220" rx="14" fill="#0f172a"/>
+    <rect x="20" y="24" width="210" height="168" rx="8" fill="#134e4a" opacity="0.85"/>
+    <g fill="#5eead4">
+      <rect x="34" y="40" width="20" height="7" rx="2"/><rect x="66" y="40" width="20" height="7" rx="2"/>
+      <rect x="98" y="40" width="20" height="7" rx="2"/><rect x="130" y="40" width="20" height="7" rx="2"/>
+      <rect x="162" y="40" width="20" height="7" rx="2"/><rect x="194" y="40" width="20" height="7" rx="2"/>
+    </g>
+    <g>
+      <rect x="38" y="66" width="12" height="6" rx="2" fill="#f0fdfa"/>
+      <rect x="38" y="90" width="12" height="6" rx="2" fill="#f0fdfa"/>
+      <rect x="38" y="118" width="12" height="6" rx="2" fill="#f0fdfa"/>
+      <rect x="38" y="150" width="12" height="6" rx="2" fill="#f0fdfa"/>
+      <rect x="38" y="176" width="12" height="6" rx="2" fill="#f0fdfa"/>
+    </g>
+    <g fill="#f0fdfa">
+      <rect x="70" y="70" width="14" height="5" rx="2"/><rect x="102" y="72" width="14" height="5" rx="2"/>
+      <rect x="134" y="68" width="14" height="5" rx="2"/><rect x="166" y="74" width="14" height="5" rx="2"/>
+      <rect x="70" y="120" width="14" height="5" rx="2"/><rect x="134" y="122" width="14" height="5" rx="2"/><rect x="198" y="118" width="14" height="5" rx="2"/>
+      <rect x="102" y="160" width="14" height="5" rx="2"/><rect x="166" y="162" width="14" height="5" rx="2"/>
+    </g>
+    <text x="40" y="212" fill="#94a3b8" font-size="10">− cathode</text>
+    <text x="186" y="212" fill="#94a3b8" font-size="10">+ anode</text>
+    <path d="M122 24 L122 52" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow3)"/>
+  </g>
+  <defs><marker id="arrow3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#fbbf24"/></marker></defs>
+  <g transform="translate(340 118)" font-family="Segoe UI, Arial, sans-serif">
+    <text x="0" y="0" fill="#0f172a" font-size="14" font-weight="700">Reading the result</text>
+    <g fill="#475569" font-size="12">
+      <text x="0" y="28">• Compare band size with a DNA ladder.</text>
+      <text x="0" y="52">• A single crisp band suggests a specific product.</text>
+      <text x="0" y="76">• Primer dimers appear as low, fuzzy bands.</text>
+      <text x="0" y="100">• Too much DNA overloads and smears the lane.</text>
+    </g>
+    <rect x="0" y="124" width="246" height="84" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="12" y="146" fill="#92400e" font-size="12" font-weight="700">Detection protocol required</text>
+    <text x="12" y="166" fill="#78350f" font-size="11">MCWP links each gel to a manufacturer</text>
+    <text x="12" y="182" fill="#78350f" font-size="11">loading/detection protocol. Gel chemistry</text>
+    <text x="12" y="198" fill="#78350f" font-size="11">remains laboratory-validated.</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

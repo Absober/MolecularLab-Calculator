@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from .catalogue_seed import seed_extended_catalogue
 from .config import settings
 from .database import init_db, SessionLocal
-from .seed import seed_database
+from .seed import ensure_manufacturer_protocols, seed_database
 from . import routers
 
 
@@ -18,6 +18,7 @@ async def lifespan(app: FastAPI):
     try:
         seed_database(db)
         seed_extended_catalogue(db)
+        ensure_manufacturer_protocols(db)
     finally:
         db.close()
     yield

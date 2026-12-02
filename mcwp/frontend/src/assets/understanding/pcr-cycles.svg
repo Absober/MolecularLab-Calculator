@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Polymerase chain reaction (PCR)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Polymerase chain reaction (PCR)</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Repeated denaturation, annealing and extension amplify a target sequence exponentially.</text>
+    <defs>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#0f766e"/></marker>
+  </defs>
+  <g transform="translate(42 128)" font-family="Segoe UI, Arial, sans-serif">
+    <g>
+      <rect width="126" height="62" rx="12" fill="#fff1f2" stroke="#fecdd3"/>
+      <text x="63" y="26" fill="#be123c" font-size="13" font-weight="700" text-anchor="middle">1 · Denature</text>
+      <text x="63" y="46" fill="#9f1239" font-size="11" text-anchor="middle">94–98 °C</text>
+    </g>
+    <path d="M134 31 L166 31" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow2)"/>
+    <g transform="translate(174 0)">
+      <rect width="126" height="62" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="63" y="26" fill="#1d4ed8" font-size="13" font-weight="700" text-anchor="middle">2 · Anneal</text>
+      <text x="63" y="46" fill="#1e40af" font-size="11" text-anchor="middle">45–68 °C</text>
+    </g>
+    <path d="M308 31 L340 31" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow2)"/>
+    <g transform="translate(348 0)">
+      <rect width="126" height="62" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+      <text x="63" y="26" fill="#047857" font-size="13" font-weight="700" text-anchor="middle">3 · Extend</text>
+      <text x="63" y="46" fill="#065f46" font-size="11" text-anchor="middle">68–72 °C</text>
+    </g>
+    <path d="M411 70 C411 100 348 100 348 70" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow2)"/>
+  </g>
+  <g transform="translate(42 244)" font-family="Segoe UI, Arial, sans-serif">
+    <text x="0" y="0" fill="#0f172a" font-size="13" font-weight="700">Exponential amplification</text>
+    <g transform="translate(0 16)">
+      <rect width="182" height="20" rx="6" fill="#ccfbf1"/><text x="8" y="15" fill="#0f766e" font-size="10" font-weight="700">cycle 1 · 2 copies</text>
+    </g>
+    <g transform="translate(0 42)">
+      <rect width="254" height="20" rx="6" fill="#99f6e4"/><text x="8" y="15" fill="#115e59" font-size="10" font-weight="700">cycle 5 · 32 copies</text>
+    </g>
+    <g transform="translate(0 68)">
+      <rect width="356" height="20" rx="6" fill="#2dd4bf"/><text x="8" y="15" fill="#134e4a" font-size="10" font-weight="700">cycle 10 · 1 024 copies</text>
+    </g>
+    <g transform="translate(0 94)">
+      <rect width="470" height="20" rx="6" fill="#0f766e"/><text x="8" y="15" fill="#ccfbf1" font-size="10" font-weight="700">cycle 20 · ~1 million copies</text>
+    </g>
+  </g>
+  <g transform="translate(470 244)" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">
+    <text x="0" y="0" font-weight="700" fill="#0f172a">Reaction needs</text>
+    <text x="0" y="20">• template DNA</text>
+    <text x="0" y="38">• forward + reverse primers</text>
+    <text x="0" y="56">• thermostable polymerase</text>
+    <text x="0" y="74">• dNTPs and buffer</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

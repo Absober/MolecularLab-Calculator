@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Restriction enzymes and DNA maps">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Restriction enzymes and DNA maps</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Sequence-specific enzymes cut DNA into predictable fragments for cloning and analysis.</text>
+    <g transform="translate(54 150)" font-family="Segoe UI, Arial, sans-serif">
+    <path d="M0 60 L520 60" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#be123c" stroke-width="5" stroke-linecap="round">
+      <line x1="96" y1="36" x2="96" y2="84"/>
+      <line x1="238" y1="36" x2="238" y2="84"/>
+      <line x1="392" y1="36" x2="392" y2="84"/>
+    </g>
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <text x="96" y="26" fill="#be123c">EcoRI</text>
+      <text x="238" y="26" fill="#be123c">BamHI</text>
+      <text x="392" y="26" fill="#be123c">HindIII</text>
+    </g>
+    <g fill="#0f766e" font-size="10" text-anchor="middle">
+      <text x="48" y="100">0 bp</text><text x="167" y="100">1.2 kb</text><text x="315" y="100">2.8 kb</text><text x="456" y="100">4.5 kb</text>
+    </g>
+    <g transform="translate(0 136)">
+      <text x="0" y="0" fill="#0f172a" font-size="13" font-weight="700">Expected fragments</text>
+      <text x="0" y="26" fill="#475569" font-size="12">1.2 kb · 1.6 kb · 1.7 kb · 3.3 kb</text>
+    </g>
+  </g>
+  <g transform="translate(386 128)" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">
+    <text x="-12" y="0" font-weight="700" fill="#0f172a">Practical notes</text>
+    <text x="-12" y="24">• Check for internal cut sites first.</text>
+    <text x="-12" y="42">• Use the enzyme's recommended buffer.</text>
+    <text x="-12" y="60">• Heat-inactivate before the next step.</text>
+    <text x="-12" y="78">• Verify digest products on a gel.</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

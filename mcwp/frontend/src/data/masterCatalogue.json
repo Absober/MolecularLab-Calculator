@@ -19178,7 +19178,7 @@
           "currency_code": "USD",
           "amount": 234.0,
           "price_source": "manually_entered",
-          "quote_date": "2026-11-30",
+          "quote_date": "2026-12-01",
           "valid_until": null,
           "note": "Manually entered from an observed manufacturer list price on 2026-11-28. NOT a verified local supplier quotation; confirm availability and landed cost before ordering."
         }
@@ -19626,7 +19626,7 @@
           "currency_code": "USD",
           "amount": 168.0,
           "price_source": "manually_entered",
-          "quote_date": "2026-11-30",
+          "quote_date": "2026-12-01",
           "valid_until": null,
           "note": "Manually entered from an observed manufacturer list price on 2026-11-28. NOT a verified local supplier quotation; confirm availability and landed cost before ordering."
         }
@@ -50806,7 +50806,7 @@
           "currency_code": "USD",
           "amount": 1033.0,
           "price_source": "manually_entered",
-          "quote_date": "2026-11-30",
+          "quote_date": "2026-12-01",
           "valid_until": null,
           "note": "Manually entered from an observed manufacturer list price on 2026-11-28. NOT a verified local supplier quotation; confirm availability and landed cost before ordering."
         }
@@ -61195,7 +61195,7 @@
           "currency_code": "USD",
           "amount": 167.0,
           "price_source": "manually_entered",
-          "quote_date": "2026-11-30",
+          "quote_date": "2026-12-01",
           "valid_until": null,
           "note": "Manually entered from an observed manufacturer list price on 2026-11-28. NOT a verified local supplier quotation; confirm availability and landed cost before ordering."
         }
@@ -61379,7 +61379,7 @@
           "currency_code": "USD",
           "amount": 226.0,
           "price_source": "manually_entered",
-          "quote_date": "2026-11-30",
+          "quote_date": "2026-12-01",
           "valid_until": null,
           "note": "Manually entered from an observed manufacturer list price on 2026-11-28. NOT a verified local supplier quotation; confirm availability and landed cost before ordering."
         }
@@ -74079,7 +74079,7 @@
           "currency_code": "USD",
           "amount": 451.0,
           "price_source": "manually_entered",
-          "quote_date": "2026-11-30",
+          "quote_date": "2026-12-01",
           "valid_until": null,
           "note": "Manually entered from an observed manufacturer list price on 2026-11-28. NOT a verified local supplier quotation; confirm availability and landed cost before ordering."
         }
@@ -98186,7 +98186,7 @@
           "currency_code": "USD",
           "amount": 324.0,
           "price_source": "manually_entered",
-          "quote_date": "2026-11-30",
+          "quote_date": "2026-12-01",
           "valid_until": null,
           "note": "Manually entered from an observed manufacturer list price on 2026-11-28. NOT a verified local supplier quotation; confirm availability and landed cost before ordering."
         }
@@ -101214,6 +101214,1372 @@
         }
       ],
       "catalogue_source": "proposed_master_catalogue"
+    }
+  ],
+  "protocols": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "product_name": "DNeasy Blood & Tissue Kit (50)",
+      "manufacturer": "QIAGEN",
+      "manufacturer_id": 1,
+      "workflow_id": 1,
+      "workflow_code": "dna_extraction",
+      "name": "DNeasy Blood & Tissue – spin-column protocol",
+      "version": "Handbook 06/2023",
+      "source_url": "https://www.qiagen.com/en-US/resources/download/KitHandbook/hb-2061-004-hb-dny-blood-tissue-0623-ww",
+      "verification_status": "verified",
+      "reaction_volume_ul": null,
+      "mastermix_concentration_x": null,
+      "notes": null,
+      "reagents": [
+        {
+          "id": 1,
+          "name": "Buffer ATL (tissue lysis)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 180.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 2,
+          "name": "Proteinase K",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 20.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 3,
+          "name": "Buffer AL",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 200.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 4,
+          "name": "Ethanol 96–100% (user supplied)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 200.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 5,
+          "name": "Buffer AW1 (prepared working solution)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 500.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 6,
+          "name": "Buffer AW2 (prepared working solution)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 500.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 7,
+          "name": "Buffer AE (elution)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 100.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": "Elution volume 100–200 µl per manufacturer specification."
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "step_number": 1,
+          "name": "Lysis",
+          "description": "Add ATL and proteinase K; incubate at 56°C until lysed.",
+          "temperature_c": "56°C",
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 2,
+          "step_number": 2,
+          "name": "Binding",
+          "description": "Add Buffer AL and ethanol, load spin column, centrifuge.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 3,
+          "step_number": 3,
+          "name": "Wash 1",
+          "description": "500 µl AW1, centrifuge 1 min at ≥6000 × g.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 4,
+          "step_number": 4,
+          "name": "Wash 2",
+          "description": "500 µl AW2, centrifuge 3 min at 20,000 × g.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 5,
+          "step_number": 5,
+          "name": "Elution",
+          "description": "100–200 µl Buffer AE onto membrane; centrifuge 1 min.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "product_id": 2,
+      "product_name": "DNeasy Plant Mini Kit (50)",
+      "manufacturer": "QIAGEN",
+      "manufacturer_id": 1,
+      "workflow_id": 1,
+      "workflow_code": "dna_extraction",
+      "name": "DNeasy Plant Mini – verification required",
+      "version": "unverified",
+      "source_url": null,
+      "verification_status": "needs_verification",
+      "reaction_volume_ul": null,
+      "mastermix_concentration_x": null,
+      "notes": "Manufacturer protocol not seeded. Select a verified protocol or enter specification manually.",
+      "reagents": [],
+      "steps": []
+    },
+    {
+      "id": 6,
+      "product_id": 7,
+      "product_name": "LongAmp Taq 2X Master Mix (100 × 50 µl)",
+      "manufacturer": "New England Biolabs",
+      "manufacturer_id": 4,
+      "workflow_id": 3,
+      "workflow_code": "pcr",
+      "name": "LongAmp Taq 2X Master Mix (100 × 50 µl) – manufacturer protocol",
+      "version": "NEB current",
+      "source_url": "https://www.neb.com/en-ca/protocols/longamp-taq-2x-master-mix-protocol?pdf=true",
+      "verification_status": "verified",
+      "reaction_volume_ul": 25.0,
+      "mastermix_concentration_x": 2.0,
+      "notes": null,
+      "reagents": [
+        {
+          "id": 23,
+          "name": "LongAmp Taq 2X Master Mix",
+          "role": "mastermix",
+          "product_id": null,
+          "volume_per_reaction_ul": 12.5,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 24,
+          "name": "Forward primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 1.0,
+          "stock_concentration": 10.0,
+          "final_concentration": 0.4,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 25,
+          "name": "Reverse primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 1.0,
+          "stock_concentration": 10.0,
+          "final_concentration": 0.4,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 26,
+          "name": "Template DNA",
+          "role": "template",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 17,
+          "step_number": 1,
+          "name": "Reaction setup",
+          "description": "Assemble on ice; add template and primers.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 18,
+          "step_number": 2,
+          "name": "Thermocycling",
+          "description": "See manufacturer protocol for annealing conditions.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "product_id": 14,
+      "product_name": "Gel Loading Dye, Purple (6X)",
+      "manufacturer": "New England Biolabs",
+      "manufacturer_id": 4,
+      "workflow_id": 11,
+      "workflow_code": "gel_electrophoresis",
+      "name": "NEB DNA loading dye – agarose gel detection protocol",
+      "version": "NEB B7024 protocol",
+      "source_url": "https://www.neb.com/en-us/protocols/protocol-for-all-dna-loading-dyes-b7024",
+      "verification_status": "verified",
+      "reaction_volume_ul": 30.0,
+      "mastermix_concentration_x": null,
+      "notes": "The NEB protocol covers preparation of the loading sample. Agarose percentage, running voltage, staining and imaging are laboratory-validated conditions and are not supplied as manufacturer specifications.",
+      "reagents": [
+        {
+          "id": 42,
+          "name": "DNA sample",
+          "role": "template",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 43,
+          "name": "Gel Loading Dye, Purple (6X)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 5.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 44,
+          "name": "Nuclease-free water",
+          "role": "water",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 43,
+          "step_number": 1,
+          "name": "Prepare loading sample",
+          "description": "For a 30 µl loading sample, mix DNA, 5 µl 6X Gel Loading Dye and nuclease-free water to 30 µl.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 44,
+          "step_number": 2,
+          "name": "Load the gel",
+          "description": "Load the prepared sample into the agarose gel wells alongside the DNA ladder.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 45,
+          "step_number": 3,
+          "name": "Electrophorese",
+          "description": "Run the gel under the laboratory's validated voltage and time; record the conditions.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 46,
+          "step_number": 4,
+          "name": "Visualise",
+          "description": "Image the gel with the validated stain and transilluminator.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "product_id": 18,
+      "product_name": "NEBNext Ultra II Directional RNA Library Prep Kit for Illumina (24 reactions)",
+      "manufacturer": "New England Biolabs",
+      "manufacturer_id": 4,
+      "workflow_id": 13,
+      "workflow_code": "ngs_library_rna",
+      "name": "NEBNext Ultra II Directional RNA – stranded mRNA / rRNA-depleted",
+      "version": "Manual v7.0_4/25",
+      "source_url": "https://www.neb.com/en-us/-/media/nebus/files/manuals/manuale7760_e7765.pdf",
+      "verification_status": "verified",
+      "reaction_volume_ul": null,
+      "mastermix_concentration_x": null,
+      "notes": "Workflows differ by enrichment method; per-reaction volumes must be read from the appropriate manual section.",
+      "reagents": [],
+      "steps": [
+        {
+          "id": 26,
+          "step_number": 1,
+          "name": "mRNA enrichment or rRNA depletion",
+          "description": "Poly(A) module E7490 or rRNA depletion kit; select explicitly.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 27,
+          "step_number": 2,
+          "name": "Fragmentation and first-strand synthesis",
+          "description": "Random primers + First Strand Synthesis Enzyme Mix.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 28,
+          "step_number": 3,
+          "name": "Second-strand synthesis (dUTP)",
+          "description": "Strand-specific workflow.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 29,
+          "step_number": 4,
+          "name": "End repair / dA-tailing",
+          "description": "NEBNext Ultra II End Prep.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 30,
+          "step_number": 5,
+          "name": "Adapter ligation and indexing",
+          "description": "Ligation Master Mix + index primers.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 31,
+          "step_number": 6,
+          "name": "USER treatment and PCR enrichment",
+          "description": "Strand specificity reagent + Q5 Master Mix.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 32,
+          "step_number": 7,
+          "name": "Cleanup and quantification",
+          "description": "Beads sold separately; Qubit or NEBNext Library Quant E7630.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "product_id": 17,
+      "product_name": "Ligation Sequencing Kit V14",
+      "manufacturer": "Oxford Nanopore Technologies",
+      "manufacturer_id": 8,
+      "workflow_id": 12,
+      "workflow_code": "ngs_library_dna",
+      "name": "ONT Ligation Sequencing V14 – DNA",
+      "version": "GDE_9161_v114_revAC",
+      "source_url": "https://nanoporetech.com/document/genomic-dna-by-ligation-sqk-lsk114",
+      "verification_status": "verified",
+      "reaction_volume_ul": null,
+      "mastermix_concentration_x": null,
+      "notes": "DNA repair/end-prep (E7546); ligation with supplied LNB; cleanup; FLO-MIN114 flow cell.",
+      "reagents": [],
+      "steps": [
+        {
+          "id": 22,
+          "step_number": 1,
+          "name": "DNA repair and end-prep",
+          "description": "NEBNext Ultra II End Prep / dA-tailing (E7546).",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 23,
+          "step_number": 2,
+          "name": "Adapter ligation",
+          "description": "Ligation Adapter supplied with SQK-LSK114; use supplied LNB.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 24,
+          "step_number": 3,
+          "name": "Cleanup",
+          "description": "AMPure XP beads supplied with kit.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 25,
+          "step_number": 4,
+          "name": "Sequencing",
+          "description": "Load onto R10.4.1 flow cell FLO-MIN114.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "product_id": 8,
+      "product_name": "Q5 High-Fidelity 2X Master Mix (100 × 50 µl)",
+      "manufacturer": "New England Biolabs",
+      "manufacturer_id": 4,
+      "workflow_id": 3,
+      "workflow_code": "pcr",
+      "name": "Q5 High-Fidelity 2X Master Mix (100 × 50 µl) – manufacturer protocol",
+      "version": "NEB current",
+      "source_url": "https://www.neb.com/en/protocols/protocol-for-q5-high-fidelity-2x-master-mix-m0492",
+      "verification_status": "verified",
+      "reaction_volume_ul": 25.0,
+      "mastermix_concentration_x": 2.0,
+      "notes": null,
+      "reagents": [
+        {
+          "id": 27,
+          "name": "Q5 High-Fidelity 2X Master Mix",
+          "role": "mastermix",
+          "product_id": null,
+          "volume_per_reaction_ul": 12.5,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 28,
+          "name": "Forward primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 1.25,
+          "stock_concentration": 10.0,
+          "final_concentration": 0.5,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 29,
+          "name": "Reverse primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 1.25,
+          "stock_concentration": 10.0,
+          "final_concentration": 0.5,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 30,
+          "name": "Template DNA",
+          "role": "template",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 19,
+          "step_number": 1,
+          "name": "Reaction setup",
+          "description": "Assemble on ice; add template and primers.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 20,
+          "step_number": 2,
+          "name": "Thermocycling",
+          "description": "See manufacturer protocol for annealing conditions.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "product_id": 5,
+      "product_name": "Quick-DNA Miniprep Plus Kit (50)",
+      "manufacturer": "Zymo Research",
+      "manufacturer_id": 5,
+      "workflow_id": 1,
+      "workflow_code": "dna_extraction",
+      "name": "Quick-DNA Miniprep Plus – biological fluids/cells",
+      "version": "Manual v2.0.1",
+      "source_url": "https://files.zymoresearch.com/protocols/_d4068_d4069_quick-dna_miniprep_plus_kit.pdf",
+      "verification_status": "verified",
+      "reaction_volume_ul": null,
+      "mastermix_concentration_x": null,
+      "notes": null,
+      "reagents": [
+        {
+          "id": 13,
+          "name": "BioFluid & Cell Buffer (Red)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 200.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 14,
+          "name": "Proteinase K",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 20.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 15,
+          "name": "Genomic Binding Buffer",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 420.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": "1 volume relative to digested sample; 420 µl for 200 µl input."
+        },
+        {
+          "id": 16,
+          "name": "DNA Pre-Wash Buffer",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 400.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 17,
+          "name": "g-DNA Wash Buffer",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 900.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": "700 µl + 200 µl washes."
+        },
+        {
+          "id": 18,
+          "name": "DNA Elution Buffer",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 50.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 11,
+          "step_number": 1,
+          "name": "Digest",
+          "description": "200 µl sample + 200 µl Red Buffer + 20 µl proteinase K; 55°C 10 min.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 12,
+          "step_number": 2,
+          "name": "Bind",
+          "description": "Add 1 volume Genomic Binding Buffer; load column.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 13,
+          "step_number": 3,
+          "name": "Wash",
+          "description": "400 µl Pre-Wash; 700 µl + 200 µl g-DNA Wash.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 14,
+          "step_number": 4,
+          "name": "Elute",
+          "description": "≥50 µl Elution Buffer, 5 min incubation.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "product_id": 9,
+      "product_name": "Quick-Load Taq 2X Master Mix",
+      "manufacturer": "New England Biolabs",
+      "manufacturer_id": 4,
+      "workflow_id": 3,
+      "workflow_code": "pcr",
+      "name": "Quick-Load Taq 2X Master Mix – manufacturer protocol",
+      "version": "NEB M0271 protocol",
+      "source_url": "https://www.neb.com/en/protocols/protocol-for-quick-load-taq-2x-master-mix-m0271",
+      "verification_status": "verified",
+      "reaction_volume_ul": 25.0,
+      "mastermix_concentration_x": 2.0,
+      "notes": "Reaction composition (25 µl: 12.5 µl 2X master mix, 0.5 µl each 10 µM primer, template, water to 25 µl) and cycling conditions are from the NEB M0271 protocol. The product pack size remains unverified.",
+      "reagents": [
+        {
+          "id": 34,
+          "name": "Quick-Load Taq 2X Master Mix",
+          "role": "mastermix",
+          "product_id": null,
+          "volume_per_reaction_ul": 12.5,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 35,
+          "name": "Forward primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 0.5,
+          "stock_concentration": null,
+          "final_concentration": 0.2,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 36,
+          "name": "Reverse primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 0.5,
+          "stock_concentration": null,
+          "final_concentration": 0.2,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 37,
+          "name": "Template DNA",
+          "role": "template",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 38,
+          "name": "Nuclease-free water",
+          "role": "water",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 33,
+          "step_number": 1,
+          "name": "Reaction setup",
+          "description": "Combine 12.5 µl 2X master mix, 0.5 µl each 10 µM primer, template and nuclease-free water to 25 µl.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 34,
+          "step_number": 2,
+          "name": "Initial denaturation",
+          "description": null,
+          "temperature_c": "95°C",
+          "duration": "30 seconds",
+          "notes": null
+        },
+        {
+          "id": 35,
+          "step_number": 3,
+          "name": "30 cycles — denaturation",
+          "description": null,
+          "temperature_c": "95°C",
+          "duration": "15–30 seconds",
+          "notes": null
+        },
+        {
+          "id": 36,
+          "step_number": 4,
+          "name": "30 cycles — annealing",
+          "description": null,
+          "temperature_c": "45–68°C",
+          "duration": "15–60 seconds",
+          "notes": null
+        },
+        {
+          "id": 37,
+          "step_number": 5,
+          "name": "30 cycles — extension",
+          "description": null,
+          "temperature_c": "68°C",
+          "duration": "1 minute per kb",
+          "notes": null
+        },
+        {
+          "id": 38,
+          "step_number": 6,
+          "name": "Final extension",
+          "description": null,
+          "temperature_c": "68°C",
+          "duration": "5 minutes",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "product_id": 3,
+      "product_name": "RNeasy Mini Kit (50)",
+      "manufacturer": "QIAGEN",
+      "manufacturer_id": 1,
+      "workflow_id": 2,
+      "workflow_code": "rna_extraction",
+      "name": "RNeasy Mini – total RNA purification",
+      "version": "Quick-Start 11/2021",
+      "source_url": "https://www.qiagen.com/en-us/resources/download/kithandbook/hb-0435-007-hb-rnymini-0623-ww",
+      "verification_status": "verified",
+      "reaction_volume_ul": null,
+      "mastermix_concentration_x": null,
+      "notes": null,
+      "reagents": [
+        {
+          "id": 8,
+          "name": "Buffer RLT",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 600.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": "Variable with sample amount; 600 µl used for typical tissue/cell lysis."
+        },
+        {
+          "id": 9,
+          "name": "70% ethanol",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 600.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": "1 volume added to lysate; user supplied."
+        },
+        {
+          "id": 10,
+          "name": "Buffer RW1",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 700.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 11,
+          "name": "Buffer RPE (working solution)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 1000.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": "2 × 500 µl washes."
+        },
+        {
+          "id": 12,
+          "name": "RNase-free water (elution)",
+          "role": "reagent",
+          "product_id": null,
+          "volume_per_reaction_ul": 50.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": "30–50 µl per quick-start protocol."
+        }
+      ],
+      "steps": [
+        {
+          "id": 6,
+          "step_number": 1,
+          "name": "Homogenisation",
+          "description": "Lyse in Buffer RLT; ≤30 mg tissue or ≤1×10^7 cells.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 7,
+          "step_number": 2,
+          "name": "Ethanol addition",
+          "description": "Add 1 volume 70% ethanol.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 8,
+          "step_number": 3,
+          "name": "Bind",
+          "description": "Load up to 700 µl onto RNeasy column; centrifuge 15 s.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 9,
+          "step_number": 4,
+          "name": "Wash",
+          "description": "700 µl RW1 then 2 × 500 µl RPE.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 10,
+          "step_number": 5,
+          "name": "Elute",
+          "description": "30–50 µl RNase-free water.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "product_id": 6,
+      "product_name": "Taq 2X Master Mix (100 × 25 µl)",
+      "manufacturer": "New England Biolabs",
+      "manufacturer_id": 4,
+      "workflow_id": 3,
+      "workflow_code": "pcr",
+      "name": "Taq 2X Master Mix (100 × 25 µl) – manufacturer protocol",
+      "version": "NEB current",
+      "source_url": "https://www.neb.com/en/protocols/protocol-for-taq-2x-master-mix-m0270",
+      "verification_status": "verified",
+      "reaction_volume_ul": 25.0,
+      "mastermix_concentration_x": 2.0,
+      "notes": null,
+      "reagents": [
+        {
+          "id": 19,
+          "name": "Taq 2X Master Mix",
+          "role": "mastermix",
+          "product_id": null,
+          "volume_per_reaction_ul": 12.5,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 20,
+          "name": "Forward primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 0.5,
+          "stock_concentration": 10.0,
+          "final_concentration": 0.2,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 21,
+          "name": "Reverse primer (10 µM)",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": 0.5,
+          "stock_concentration": 10.0,
+          "final_concentration": 0.2,
+          "concentration_unit": "µM",
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 22,
+          "name": "Template DNA",
+          "role": "template",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 15,
+          "step_number": 1,
+          "name": "Reaction setup",
+          "description": "Assemble on ice; add template and primers.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        },
+        {
+          "id": 16,
+          "step_number": 2,
+          "name": "Thermocycling",
+          "description": "See manufacturer protocol for annealing conditions.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "product_id": 10,
+      "product_name": "iQ SYBR Green Supermix (100 × 50 µl)",
+      "manufacturer": "Bio-Rad Laboratories",
+      "manufacturer_id": 3,
+      "workflow_id": 9,
+      "workflow_code": "qpcr",
+      "name": "iQ SYBR Green Supermix – 20 µl reaction",
+      "version": "Instruction manual 4106212",
+      "source_url": "https://www.bio-rad.com/webroot/web/pdf/lsr/literature/4106212.pdf",
+      "verification_status": "verified",
+      "reaction_volume_ul": 20.0,
+      "mastermix_concentration_x": 2.0,
+      "notes": null,
+      "reagents": [
+        {
+          "id": 31,
+          "name": "iQ SYBR Green Supermix (2X)",
+          "role": "mastermix",
+          "product_id": null,
+          "volume_per_reaction_ul": 10.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 32,
+          "name": "Forward/reverse primer mix",
+          "role": "primer",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": 300.0,
+          "concentration_unit": "nM",
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 33,
+          "name": "Template cDNA/gDNA",
+          "role": "template",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 21,
+          "step_number": 1,
+          "name": "qPCR",
+          "description": "See manufacturer thermal-cycling conditions.",
+          "temperature_c": null,
+          "duration": null,
+          "notes": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "product_id": 11,
+      "product_name": "iScript Reverse Transcription Supermix (25 × 20 µl)",
+      "manufacturer": "Bio-Rad Laboratories",
+      "manufacturer_id": 3,
+      "workflow_id": 8,
+      "workflow_code": "rt_pcr",
+      "name": "iScript Reverse Transcription Supermix – 20 µl reaction",
+      "version": "Bio-Rad 10020178/4106228",
+      "source_url": "https://www.bio-rad.com/webroot/web/pdf/lsr/literature/10020178.pdf",
+      "verification_status": "verified",
+      "reaction_volume_ul": 20.0,
+      "mastermix_concentration_x": 5.0,
+      "notes": "Use 15 µl 5X iScript supermix with 5 µl RNA (up to 1 µg total RNA) for a 20 µl reaction; adjust with nuclease-free water when the RNA volume is lower. Priming 25°C/5 min, reverse transcription 46°C/20 min, RT inactivation 95°C/1 min, optional hold 4°C.",
+      "reagents": [
+        {
+          "id": 39,
+          "name": "iScript Reverse Transcription Supermix (5X)",
+          "role": "mastermix",
+          "product_id": null,
+          "volume_per_reaction_ul": 15.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": false,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 40,
+          "name": "RNA template",
+          "role": "template",
+          "product_id": null,
+          "volume_per_reaction_ul": 5.0,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        },
+        {
+          "id": 41,
+          "name": "Nuclease-free water",
+          "role": "water",
+          "product_id": null,
+          "volume_per_reaction_ul": null,
+          "stock_concentration": null,
+          "final_concentration": null,
+          "concentration_unit": null,
+          "is_variable_volume": true,
+          "included_in_mastermix": true,
+          "notes": null
+        }
+      ],
+      "steps": [
+        {
+          "id": 39,
+          "step_number": 1,
+          "name": "Priming",
+          "description": null,
+          "temperature_c": "25°C",
+          "duration": "5 minutes",
+          "notes": null
+        },
+        {
+          "id": 40,
+          "step_number": 2,
+          "name": "Reverse transcription",
+          "description": null,
+          "temperature_c": "46°C",
+          "duration": "20 minutes",
+          "notes": null
+        },
+        {
+          "id": 41,
+          "step_number": 3,
+          "name": "RT inactivation",
+          "description": null,
+          "temperature_c": "95°C",
+          "duration": "1 minute",
+          "notes": null
+        },
+        {
+          "id": 42,
+          "step_number": 4,
+          "name": "Optional hold",
+          "description": null,
+          "temperature_c": "4°C",
+          "duration": "hold",
+          "notes": null
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": 7,
+      "code": "colony_pcr",
+      "name": "Colony PCR",
+      "category": "Amplification",
+      "description": "Colony screening",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 3,
+      "code": "pcr",
+      "name": "Conventional PCR",
+      "category": "Amplification",
+      "description": "End-point PCR",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 5,
+      "code": "high_fidelity_pcr",
+      "name": "High-fidelity PCR",
+      "category": "Amplification",
+      "description": "High-fidelity amplification",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 4,
+      "code": "hot_start_pcr",
+      "name": "Hot-start PCR",
+      "category": "Amplification",
+      "description": "Hot-start PCR",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 6,
+      "code": "multiplex_pcr",
+      "name": "Multiplex PCR",
+      "category": "Amplification",
+      "description": "Multi-target PCR",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 8,
+      "code": "rt_pcr",
+      "name": "RT-PCR",
+      "category": "Amplification",
+      "description": "Reverse transcription PCR",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 11,
+      "code": "gel_electrophoresis",
+      "name": "Gel Electrophoresis",
+      "category": "Analysis",
+      "description": "Agarose gel analysis",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 1,
+      "code": "dna_extraction",
+      "name": "DNA Extraction",
+      "category": "Extraction",
+      "description": "Genomic DNA purification",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 2,
+      "code": "rna_extraction",
+      "name": "RNA Extraction",
+      "category": "Extraction",
+      "description": "Total RNA purification",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 12,
+      "code": "ngs_library_dna",
+      "name": "DNA NGS Library Preparation",
+      "category": "NGS",
+      "description": "DNA sequencing libraries",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 13,
+      "code": "ngs_library_rna",
+      "name": "RNA-seq Library Preparation",
+      "category": "NGS",
+      "description": "Stranded/total RNA libraries",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 10,
+      "code": "rt_qpcr",
+      "name": "RT-qPCR",
+      "category": "Quantification",
+      "description": "One/two-step real-time RT-PCR",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 9,
+      "code": "qpcr",
+      "name": "qPCR",
+      "category": "Quantification",
+      "description": "Real-time quantitative PCR",
+      "requires_sequencing_engine": false
+    },
+    {
+      "id": 14,
+      "code": "dna_sequencing",
+      "name": "DNA Sequencing",
+      "category": "Sequencing",
+      "description": "DNA sequencing run planning",
+      "requires_sequencing_engine": true
+    },
+    {
+      "id": 15,
+      "code": "rna_sequencing",
+      "name": "RNA Sequencing",
+      "category": "Sequencing",
+      "description": "RNA-seq run planning",
+      "requires_sequencing_engine": true
     }
   ],
   "generated_from": "seeded SQLite catalogue (baseline + proposed master catalogue)",

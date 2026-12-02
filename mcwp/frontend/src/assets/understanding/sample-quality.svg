@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sample quality and quantification">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Sample quality and quantification</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Purity ratios and concentration set how much template enters downstream reactions.</text>
+    <g transform="translate(54 128)" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="0" y="0" width="250" height="204" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="16" y="28" fill="#0f172a" font-size="13" font-weight="700">Spectrophotometry</text>
+    <line x1="26" y1="160" x2="234" y2="160" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="26" y1="160" x2="26" y2="52" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M26 160 C56 160 66 60 88 60 C106 60 108 152 126 152 C146 152 148 96 166 96 C184 96 188 142 208 142 C220 142 226 160 234 160" fill="none" stroke="#0f766e" stroke-width="3"/>
+    <text x="130" y="190" fill="#475569" font-size="10" text-anchor="middle">260 / 280 nm</text>
+  </g>
+  <g transform="translate(336 128)" font-family="Segoe UI, Arial, sans-serif">
+    <text x="0" y="0" fill="#0f172a" font-size="14" font-weight="700">Typical purity guide</text>
+    <g transform="translate(0 18)">
+      <rect width="252" height="34" rx="8" fill="#ecfdf5"/><text x="10" y="22" fill="#065f46" font-size="12" font-weight="700">A260/280 ≈ 1.8</text><text x="146" y="22" fill="#047857" font-size="11">DNA</text>
+    </g>
+    <g transform="translate(0 58)">
+      <rect width="252" height="34" rx="8" fill="#eff6ff"/><text x="10" y="22" fill="#1e40af" font-size="12" font-weight="700">A260/280 ≈ 2.0</text><text x="146" y="22" fill="#1d4ed8" font-size="11">RNA</text>
+    </g>
+    <g fill="#475569" font-size="11">
+      <text x="0" y="118">Low ratios can indicate protein, phenol</text>
+      <text x="0" y="136">or solvent carry-over. Record the method</text>
+      <text x="0" y="154">and instrument — do not assume purity.</text>
+    </g>
+    <text x="0" y="190" fill="#0f172a" font-size="12" font-weight="700">Qubit / fluorimetry confirms DNA amount.</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

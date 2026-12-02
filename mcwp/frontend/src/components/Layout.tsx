@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   BarChart3, Beaker, Calculator, ClipboardList, Database, FileBarChart,
-  FlaskConical, LayoutDashboard, LogOut, Menu, PackageCheck, Settings2, ShieldAlert, X,
+  FlaskConical, GraduationCap, LayoutDashboard, LogOut, Menu, PackageCheck, Settings2, ShieldAlert, X,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { cx } from './ui'
@@ -12,6 +12,7 @@ const navigation = [
   { to: '/wizard', label: 'Experiment Wizard', icon: FlaskConical },
   { to: '/calculators', label: 'Calculators', icon: Calculator },
   { to: '/products', label: 'Kit & Reagent DB', icon: Database },
+  { to: '/understanding', label: 'Understanding', icon: GraduationCap },
   { to: '/inventory', label: 'Inventory', icon: PackageCheck },
   { to: '/currency', label: 'Currency & Rates', icon: Settings2 },
   { to: '/reports', label: 'Reports', icon: FileBarChart },

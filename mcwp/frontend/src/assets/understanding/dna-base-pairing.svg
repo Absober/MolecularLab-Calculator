@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="DNA double helix and base pairing">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect width="640" height="72" fill="url(#band)"/>
+  <text x="28" y="34" fill="#5eead4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">MCWP · UNDERSTANDING MOLECULAR BIOLOGY</text>
+  <text x="28" y="57" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">DNA double helix and base pairing</text>
+  <text x="28" y="96" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">A sugar-phosphate backbone carries the sequence; A pairs with T, and G pairs with C.</text>
+    <g transform="translate(72 128)">
+    <path d="M0 0 C40 40 40 96 0 136 C-40 176 -40 232 0 272" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M96 0 C56 40 56 96 96 136 C136 176 136 232 96 272" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#94a3b8" stroke-width="3">
+      <line x1="20" y1="32" x2="76" y2="32"/><line x1="7" y1="68" x2="88" y2="68"/>
+      <line x1="0" y1="104" x2="96" y2="104"/><line x1="7" y1="140" x2="88" y2="140"/>
+      <line x1="20" y1="176" x2="76" y2="176"/><line x1="7" y1="212" x2="88" y2="212"/>
+      <line x1="0" y1="248" x2="96" y2="248"/>
+    </g>
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      <text x="-18" y="36" fill="#0f766e">5'</text><text x="114" y="36" fill="#be123c">3'</text>
+      <text x="-18" y="252" fill="#be123c">3'</text><text x="114" y="252" fill="#0f766e">5'</text>
+    </g>
+  </g>
+  <g transform="translate(300 138)" font-family="Segoe UI, Arial, sans-serif">
+    <text x="0" y="0" fill="#0f172a" font-size="15" font-weight="700">Base-pairing rules</text>
+    <g transform="translate(0 22)">
+      <rect width="118" height="36" rx="8" fill="#ccfbf1"/><text x="16" y="23" fill="#0f766e" font-size="15" font-weight="700">A</text><text x="54" y="23" fill="#475569" font-size="13">= 2 H-bonds</text><text x="98" y="23" fill="#0f766e" font-size="15" font-weight="700">T</text>
+    </g>
+    <g transform="translate(0 68)">
+      <rect width="118" height="36" rx="8" fill="#ffe4e6"/><text x="16" y="23" fill="#be123c" font-size="15" font-weight="700">G</text><text x="54" y="23" fill="#475569" font-size="13">≡ 3 H-bonds</text><text x="98" y="23" fill="#be123c" font-size="15" font-weight="700">C</text>
+    </g>
+    <text x="0" y="138" fill="#475569" font-size="13">Antiparallel strands:</text>
+    <text x="0" y="160" fill="#0f172a" font-size="13" font-weight="600">one runs 5'→3', the other 3'→5'.</text>
+    <text x="0" y="194" fill="#475569" font-size="13">Heating separates the strands</text>
+    <text x="0" y="214" fill="#0f172a" font-size="13" font-weight="600">(denaturation); cooling lets</text>
+    <text x="0" y="234" fill="#0f172a" font-size="13" font-weight="600">them re-anneal.</text>
+  </g>
+  <line x1="28" y1="368" x2="612" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="386" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Educational schematic. Not a laboratory protocol or manufacturer specification.</text>
+</svg>

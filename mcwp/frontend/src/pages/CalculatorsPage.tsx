@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Calculator, FlaskConical, Play, Plus, Trash2 } from 'lucide-react'
 import { api, errorDetail, formatMoney } from '../lib/api'
+import { protocolLabel, protocolVersionLabel } from '../lib/protocols'
 import type { CostResult, ExchangeRate, Price, Product, Protocol, WarningItem } from '../lib/types'
-import { Button, Card, ErrorBox, Field, Input, KeyValue, PageHeader, Select, VerificationBadge, WarningList, cx } from '../components/ui'
+import { Badge, Button, Card, ErrorBox, Field, Input, KeyValue, PageHeader, Select, VerificationBadge, WarningList, cx } from '../components/ui'
 import SaveCalculationButton from '../components/SaveCalculationButton'
 
 type Tab = 'pcr' | 'extraction' | 'mastermix' | 'gel' | 'sequencing' | 'cost'
@@ -91,6 +92,7 @@ export default function CalculatorsPage() {
   const [gelPercent, setGelPercent] = useState('1.5')
   const [gels, setGels] = useState('1')
   const [samplesPerGel, setSamplesPerGel] = useState('24')
+  const [gelProtocolId, setGelProtocolId] = useState('')
 
   const [platform, setPlatform] = useState('illumina')
   const [targetReads, setTargetReads] = useState('1000000')
@@ -113,6 +115,8 @@ export default function CalculatorsPage() {
         setRateValue(String(rateData.rate))
         const firstPcr = protocolData.find((p) => p.workflow_code?.includes('pcr'))
         if (firstPcr) setProtocolId(String(firstPcr.id))
+        const firstGel = protocolData.find((p) => p.workflow_code === 'gel_electrophoresis')
+        if (firstGel) setGelProtocolId(String(firstGel.id))
         const firstExtraction = productData.find((p) => p.catalogue_number === '69504')
           || productData.find((p) => p.category.toLowerCase().includes('extraction'))
         if (firstExtraction) setProductId(String(firstExtraction.id))
@@ -129,8 +133,10 @@ export default function CalculatorsPage() {
   }
 
   const pcrProtocols = protocols.filter((p) => p.workflow_code?.includes('pcr') || p.workflow_code === 'qpcr')
+  const gelProtocols = protocols.filter((p) => p.workflow_code === 'gel_electrophoresis')
   const extractionProducts = products.filter((p) => p.category.toLowerCase().includes('extraction'))
   const selectedProtocol = protocols.find((p) => String(p.id) === protocolId)
+  const selectedGelProtocol = protocols.find((p) => String(p.id) === gelProtocolId)
 
   function updateCostRow(index: number, patch: Partial<CostRow>) {
     setCostRows((rows) => rows.map((row, i) => (i === index ? { ...row, ...patch } : row)))
@@ -281,11 +287,17 @@ export default function CalculatorsPage() {
                     <Select value={protocolId} onChange={(e) => setProtocolId(e.target.value)}>
                       <option value="">No protocol selected (values must be verified manually)</option>
                       {pcrProtocols.map((protocol) => (
-                        <option key={protocol.id} value={protocol.id}>{protocol.product_name} — {protocol.name}</option>
+                        <option key={protocol.id} value={protocol.id}>{protocolLabel(protocol)} — {protocol.name}</option>
                       ))}
                     </Select>
                   </Field>
-                  {selectedProtocol && <VerificationBadge status={selectedProtocol.verification_status} />}
+                  {selectedProtocol && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge tone="teal">{selectedProtocol.manufacturer || 'Manufacturer not recorded'}</Badge>
+                      <VerificationBadge status={selectedProtocol.verification_status} />
+                      <span className="text-xs text-slate-500">{protocolVersionLabel(selectedProtocol)}</span>
+                    </div>
+                  )}
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     <Field label="Reaction volume (µL)"><Input type="number" value={reactionVolume} onChange={(e) => setReactionVolume(e.target.value)} /></Field>
                     <Field label="Master mix X"><Input type="number" value={mastermixX} onChange={(e) => setMastermixX(e.target.value)} /></Field>
@@ -317,12 +329,32 @@ export default function CalculatorsPage() {
               )}
 
               {tab === 'gel' && (
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                  <Field label="Gel volume (mL)"><Input type="number" value={gelVolume} onChange={(e) => setGelVolume(e.target.value)} /></Field>
-                  <Field label="Agarose %"><Input type="number" step="0.1" value={gelPercent} onChange={(e) => setGelPercent(e.target.value)} /></Field>
-                  <Field label="Number of gels"><Input type="number" value={gels} onChange={(e) => setGels(e.target.value)} /></Field>
-                  <Field label="Samples per gel"><Input type="number" value={samplesPerGel} onChange={(e) => setSamplesPerGel(e.target.value)} /></Field>
-                </div>
+                <>
+                  <Field label="Detection protocol reference" hint="The manufacturer's loading and detection protocol. Gel chemistry inputs remain laboratory-validated values.">
+                    <Select value={gelProtocolId} onChange={(e) => setGelProtocolId(e.target.value)}>
+                      <option value="">No manufacturer detection protocol selected</option>
+                      {gelProtocols.map((protocol) => (
+                        <option key={protocol.id} value={protocol.id}>{protocolLabel(protocol)} — {protocol.name}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                  {selectedGelProtocol && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge tone="teal">{selectedGelProtocol.manufacturer || 'Manufacturer not recorded'}</Badge>
+                      <VerificationBadge status={selectedGelProtocol.verification_status} />
+                      <span className="text-xs text-slate-500">{protocolVersionLabel(selectedGelProtocol)}</span>
+                    </div>
+                  )}
+                  <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                    <Field label="Gel volume (mL)"><Input type="number" value={gelVolume} onChange={(e) => setGelVolume(e.target.value)} /></Field>
+                    <Field label="Agarose %"><Input type="number" step="0.1" value={gelPercent} onChange={(e) => setGelPercent(e.target.value)} /></Field>
+                    <Field label="Number of gels"><Input type="number" value={gels} onChange={(e) => setGels(e.target.value)} /></Field>
+                    <Field label="Samples per gel"><Input type="number" value={samplesPerGel} onChange={(e) => setSamplesPerGel(e.target.value)} /></Field>
+                  </div>
+                  <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                    The selected protocol covers manufacturer-specified loading and handling. Agarose percentage and running conditions are laboratory-validated and must be recorded from your own run.
+                  </div>
+                </>
               )}
 
               {tab === 'sequencing' && (
@@ -468,10 +500,37 @@ export default function CalculatorsPage() {
               )}
             </Card>
 
-            {tab === 'extraction' && selectedProtocol && (
+            {(tab === 'pcr' || tab === 'mastermix') && selectedProtocol && (
               <Card>
                 <h2 className="font-bold text-navy-900">Selected amplification protocol</h2>
-                <p className="mt-1 text-sm text-slate-600">{selectedProtocol.name} · {selectedProtocol.version}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <Badge tone="teal">{selectedProtocol.manufacturer || 'Manufacturer not recorded'}</Badge>
+                  <VerificationBadge status={selectedProtocol.verification_status} />
+                </div>
+                <p className="mt-2 text-sm text-slate-600">{protocolLabel(selectedProtocol)}</p>
+                <p className="text-sm text-slate-500">{protocolVersionLabel(selectedProtocol)}</p>
+                {selectedProtocol.source_url && (
+                  <a className="mt-2 inline-block text-sm font-semibold text-teal-700 underline" href={selectedProtocol.source_url} target="_blank" rel="noreferrer">
+                    Manufacturer protocol source
+                  </a>
+                )}
+              </Card>
+            )}
+
+            {tab === 'gel' && selectedGelProtocol && (
+              <Card>
+                <h2 className="font-bold text-navy-900">Selected detection protocol</h2>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <Badge tone="teal">{selectedGelProtocol.manufacturer || 'Manufacturer not recorded'}</Badge>
+                  <VerificationBadge status={selectedGelProtocol.verification_status} />
+                </div>
+                <p className="mt-2 text-sm text-slate-600">{protocolLabel(selectedGelProtocol)}</p>
+                <p className="text-sm text-slate-500">{protocolVersionLabel(selectedGelProtocol)}</p>
+                {selectedGelProtocol.source_url && (
+                  <a className="mt-2 inline-block text-sm font-semibold text-teal-700 underline" href={selectedGelProtocol.source_url} target="_blank" rel="noreferrer">
+                    Manufacturer protocol source
+                  </a>
+                )}
               </Card>
             )}
           </div>
